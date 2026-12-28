@@ -1,0 +1,166 @@
+/* High Contrast uses the shared states within the nearest contrast scope. */
+@layer components {
+  @scope ([data-contrast="high"], [data-contrast="hc-b"]) to ([data-contrast], .dark, [data-adaptive-scheme="dark"], [data-standard-light]) {
+      :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"], [data-adaptive="checkbox"], [data-adaptive="radio-group-item"]):enabled:not([aria-disabled="true"], [data-disabled]),
+      .adaptive-button-outline:not(:disabled, [aria-disabled="true"], [data-disabled]),
+      :scope[data-adaptive="select-content"], [data-adaptive="select-content"] {
+        --_control-border-reinforcement: 1px;
+      }
+
+      .adaptive-button {
+        --_button-press-shift: 0px;
+      }
+
+      .adaptive-button-outline:not(:disabled, [aria-disabled="true"], [data-disabled]) {
+        border-width: calc(1px + var(--_control-border-reinforcement));
+        --_button-edge: calc(-1 * var(--_control-border-reinforcement));
+      }
+
+      :scope[data-adaptive="select-content"], [data-adaptive="select-content"] {
+        /* Radix sets an inline outline reset. The outer stroke preserves the Popper box. */
+        outline: var(--_control-border-reinforcement) solid var(--overlay-border) !important;
+        outline-offset: 0;
+      }
+
+      @media (forced-colors: none) {
+        .adaptive-button-default {
+          --_button-active-fill: var(--_hc-primary-fill);
+          --_button-active-ink: var(--primitive-sea-50);
+        }
+        .adaptive-button-secondary {
+          --_button-active-fill: var(--_hc-secondary-fill);
+          --_button-active-ink: var(--_hc-secondary-ink);
+        }
+        .adaptive-button-destructive {
+          --_button-active-fill: var(--_hc-destructive-fill);
+          --_button-active-ink: var(--_hc-destructive-ink);
+        }
+        .adaptive-button-outline {
+          --_button-active-fill: var(--outline-action-border);
+          --_button-active-ink: var(--_hc-outline-ink);
+        }
+        .adaptive-button-ghost {
+          --_button-active-fill: var(--_hc-ghost-fill);
+          --_button-active-ink: var(--_hc-ghost-ink);
+        }
+        .adaptive-button-link {
+          --_button-active-fill: transparent;
+          --_button-active-ink: var(--link-interaction);
+        }
+
+        .adaptive-button:not(:disabled, [aria-disabled="true"], [data-disabled]):is(:active, [data-touch-active], [data-preview^="active"]) {
+          /* Hover and Expanded can still win the background cascade during a press. */
+          --_button-interaction: var(--_button-active-background, var(--_button-active-fill));
+          background: var(--_button-interaction);
+          color: var(--_button-active-ink);
+          box-shadow: none;
+
+          --_button-pressed-ink: var(--_button-active-ink);
+          &.adaptive-button-link { text-decoration-thickness: 2px; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"], [data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"], [data-adaptive="select-item"]):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+            transition: background-color 120ms ease-out, border-color 120ms ease-out,
+              box-shadow 120ms ease-out, color 120ms ease-out;
+          }
+
+          [data-adaptive="switch-thumb"] {
+            transition: inset-inline-start 150ms ease, background-color 120ms ease-out;
+          }
+
+          .adaptive-button-link:not([data-preview], :disabled, [aria-disabled="true"], [data-disabled]) {
+            transition: color 120ms ease-out, text-decoration-thickness 120ms ease-out;
+          }
+
+          .adaptive-button:not(.adaptive-button-link, :disabled, [aria-disabled="true"], [data-disabled]) {
+            isolation: isolate;
+            --_button-active-background: transparent;
+            --_button-face-edge: 0px;
+            --_button-press-scale: var(--_button-active-scale, .96);
+
+            &::before {
+              content: var(--_button-face-content, "");
+              position: absolute;
+              inset: var(--_button-face-edge);
+              z-index: -1;
+              border-radius: inherit;
+              background: var(--_button-active-fill);
+              opacity: 0;
+              scale: 1;
+              pointer-events: none;
+            }
+
+            &:not([data-preview])::before {
+              transition: 120ms ease-out;
+              transition-property: scale, inset;
+            }
+
+            &.adaptive-button-outline:not([aria-invalid="true"]) {
+              --_button-face-edge: calc(-1px - var(--_control-border-reinforcement));
+            }
+
+            &:is(:active, [data-touch-active], [data-preview^="active"]) {
+              &.adaptive-button-outline:not([aria-invalid="true"]) {
+                border-color: var(--_button-active-border, transparent);
+              }
+
+              &::before {
+                /* Bound the retreat on wide or multiline buttons so the ink stays backed. */
+                inset-inline: min(var(--_button-face-edge), calc((5px - (1 - var(--_button-press-scale)) * 50%) / var(--_button-press-scale)));
+                inset-block: min(var(--_button-face-edge), calc((3px - (1 - var(--_button-press-scale)) * 50%) / var(--_button-press-scale)));
+                opacity: 1;
+                scale: var(--_button-press-scale);
+              }
+            }
+          }
+        }
+      }
+
+      @media (forced-colors: active) {
+        :scope[data-adaptive="select-content"], [data-adaptive="select-content"] { outline-color: CanvasText !important; }
+
+        .adaptive-button:not(.adaptive-button-link, :disabled, [aria-disabled="true"], [data-disabled]):is(:active, [data-touch-active], [data-preview^="active"]) {
+          border-style: dashed;
+        }
+
+        .adaptive-button-link:not(:disabled, [aria-disabled="true"], [data-disabled])[data-touch-active] {
+          text-decoration-thickness: 2px;
+        }
+      }
+  }
+}
+
+/* Unlayered so the effective preference takes precedence over animation utilities. */
+@scope ([data-motion="reduce"]) to ([data-motion]) {
+  :scope:is([data-adaptive], [data-slot="dialog-content"], [data-slot="dialog-overlay"], [data-slot="tooltip-content"], .adaptive-button),
+  [data-adaptive],
+  [data-slot="dialog-content"],
+  [data-slot="dialog-overlay"],
+  [data-slot="tooltip-content"],
+  .adaptive-button {
+    animation: none;
+    transition: none;
+  }
+
+  :scope.adaptive-button,
+  .adaptive-button {
+    --_button-shift: 0px;
+    --_button-active-background: var(--_button-active-fill);
+    --_button-active-border: var(--outline-action-border);
+    --_button-face-content: none;
+  }
+}
+
+[data-adaptive="select-content"][data-align-trigger="true"] { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-adaptive],
+  [data-slot="dialog-content"],
+  [data-slot="dialog-overlay"],
+  [data-slot="tooltip-content"],
+  .adaptive-button {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,17 @@
+# Decisiones experimentales y validaciones pendientes
+
+> Registro provisional de laboratorio. Para conocer la resolución de cada propuesta, seguir las entradas posteriores de [DECISIONS](../DECISIONS.md).
+
+La revisión humana de Task 003 aprobó provisionalmente ADR-001 a ADR-008 con el estado **Experimentally approved** para Task 004A. El alcance es el laboratorio. La tabla conserva las alternativas estudiadas y la evidencia pendiente para decidir si los resultados justifican una adopción más amplia.
+
+| Decisión | Alternativas estudiadas y alcance aprobado | Validación pendiente |
+|---|---|---|
+| Contrato de tokens | A amplía shadcn, B sustituye su contrato, C conserva el contrato y añade roles acotados. ADR-001 aprueba C para el laboratorio. | Medir F02–F04, contar roles, duplicidades, overrides y consumidores afectados. Incluir una muestra de componentes importados de AI Elements antes de comprometer su estrategia de integración. [Alternativas](TOKEN_ALTERNATIVES.md) |
+| Uso de Figma | Se estudió tratar la instantánea como evidencia o usar un subconjunto en el prototipo. ADR-002 conserva la identidad cromática de Figma en el ensayo. | Validar capas de Active/Disabled y dependencias externas de Sidebar. Normalizar rutas solo en el modelo hipotético. Revisar 3,84:1 de destructive Active y 2,38:1 de ring sobre lienzo. |
+| Límites, foco y selección | Compartir valores mientras funcione el par, o separar límite operativo, foco y selección cuando sus ajustes diverjan. ADR-004 aprueba el foco independiente. | Medir contraste de contorno, marcas y thumb. Probar foco + invalid + checked, labels agrupados y forced colors. [Estados](STATE_MODEL.md) |
+| Disabled y Active | Opacidad/translación Maia, tratamiento de Figma o variantes con tinta explícita y profundidad sin traslación. ADR-005 y ADR-006 aprueban experimentar con borde discontinuo y profundidad interior. Se pueden aislar trazo, relleno, tinta y presión. | Identificación en variantes, tamaños y fondos, diferencia con foco, hit testing y estabilidad geométrica. Medir comportamiento y acceso cuando el nodo sea un enlace o siga enfocable. |
+| Loading | Retener foco con bloqueo de repetición, usar disabled nativo en flujos que toleren pérdida de foco o mantener una acción independiente de cancelación. | Comprobar anuncio, envío duplicado, recuperación y teclado. Decidir si una API pública aporta valor después del experimento. |
+| Modos y alcance | Modos exclusivos, dimensiones independientes o presets. ADR-003 aprueba presets sobre preferencias independientes como dirección futura. Task 004A usa una apariencia clara común. | Revisar comprensión de controles, posibilidad de alto + reforzado y efecto real en tareas. Verificar contraste, CSP/hidratación, portales y preferencias del sistema. [Modos](MODE_ALTERNATIVES.md) |
+| Alcance y salida del PoC | ADR-007 y ADR-008 acotan la primera implementación al tamaño default de Maia y a Primary, Secondary y Destructive. La comparación está aislada en /lab/button. | Aprobar matriz, casos no aplicables, condiciones emparejadas y métricas. Revisar resultados antes de autorizar retokenización de componentes. [PoC](BUTTON_POC_SPEC.md) |
+
+La validación de percepción, modo combinado y adopción global requiere revisión humana posterior. El laboratorio puede implementarse con la evidencia existente. Los ocho ADR y su alcance constan en [DECISIONS.md](../DECISIONS.md). Los resultados que se hayan ejecutado se registran en [Button Interaction Lab](../experiments/BUTTON_LAB.md).

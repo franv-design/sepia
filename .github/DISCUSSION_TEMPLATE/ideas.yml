@@ -1,0 +1,30 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share a design observation, research question or idea. English or Spanish is welcome.
+        Discussions are public. Do not include personal or sensitive information,
+        credentials, private messages, or identifying screenshots. Reproducible
+        problems belong in Issues; private conversations can use the professional
+        contact channel via [LinkedIn](https://www.linkedin.com/in/franciscojaviervalero).
+  - type: textarea
+    id: observation
+    attributes:
+      label: Your observation or question
+      description: Describe the decision, scenario or interaction you want to discuss.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you explore or change?
+      description: Explain why and what you would expect to learn or improve.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Context or references (optional)
+      description: Share a relevant example, source or limitation if useful. Personal details are not needed.
+    validations:
+      required: false

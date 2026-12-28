@@ -1,0 +1,77 @@
+.fixture,
+.controls,
+.scope {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fixture {
+  padding-block: 1.5rem;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.scope {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+.samples[data-owner-clipped="true"] > .scope {
+  contain: paint;
+}
+
+.scroll {
+  inline-size: min(100%, 12rem);
+  block-size: 4.5rem;
+  overflow: auto;
+  padding: 0.5rem;
+}
+
+.scroll::after {
+  display: block;
+  block-size: 4rem;
+  content: "";
+}
+
+.menu {
+  inline-size: min(14rem, var(--radix-select-content-available-width));
+}
+
+@media (forced-colors: none) {
+  :is(.scope, .dialog, .menu)[data-contrast="diagnostic"] {
+    --popover: #ffefc2;
+    --popover-foreground: #301b03;
+    --foreground: #301b03;
+    --control-background: #fff8e6;
+    --input: #703b10;
+    --control-hover-border: #743908;
+    --overlay-border: #703b10;
+    --list-highlighted: #f0d283;
+    --list-active: #e7c170;
+    --ring: #743908;
+    --selection: #703b10;
+    --disabled-foreground: #62421e;
+    --muted-foreground: #62421e;
+    --neutral-action-foreground: #301b03;
+    --outline-action-border: #703b10;
+    --outline-action-interaction: #f0d283;
+    --ghost-interaction: #f0d283;
+  }
+}
+
+:is(.scope, .dialog, .menu)[data-legibility="diagnostic"],
+.dialog[data-legibility="diagnostic"] [data-slot="dialog-title"] {
+  font-family: var(--font-ui-mono), monospace;
+}
+
+:is(.scope, .dialog, .menu)[data-diagnostic-geometry="expanded"] {
+  --focus-width: 3px;
+}

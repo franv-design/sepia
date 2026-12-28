@@ -1,0 +1,39 @@
+.field,
+.menu {
+  display: grid;
+  align-content: center;
+  inline-size: min(100%, 10rem);
+  border: 1px solid var(--primitive-sand-500);
+  background: var(--primitive-neutral-50);
+  padding: 0.625rem 0.875rem;
+}
+.field {
+  min-block-size: 2.25rem;
+  border-radius: 999px;
+}
+.field::before,
+.menu > span {
+  content: "";
+  display: block;
+  inline-size: 60%;
+  block-size: 0.25rem;
+  background: var(--primitive-neutral-500);
+  border-radius: 999px;
+}
+.menu {
+  min-block-size: 4.5rem;
+  border-radius: 0.5rem;
+  gap: 0.625rem;
+}
+.menu > span:nth-child(2) {
+  inline-size: 80%;
+}
+.menu > span:nth-child(3) {
+  inline-size: 45%;
+}
+@media (forced-colors: active) {
+  .field,
+  .menu {
+    forced-color-adjust: none;
+  }
+}

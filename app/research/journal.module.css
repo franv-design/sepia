@@ -1,0 +1,897 @@
+.intro {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(1rem, 3vw, 3rem) clamp(2.5rem, 5vw, 5rem);
+}
+.intro h1,
+.chapter h2,
+.study > h3,
+.closing strong {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.intro h1 {
+  font-size: clamp(2rem, 1.45rem + 3.2vw, 4rem);
+  max-width: 60rem;
+}
+.intro > p:first-of-type,
+.question {
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  max-inline-size: min(58ch, 54rem);
+  line-height: 1.45;
+}
+.byline {
+  display: grid;
+  align-content: end;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+}
+.byline span {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.index {
+  align-self: start;
+  font-size: 0.9375rem;
+}
+.index button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: start;
+  gap: 1rem;
+  font-weight: 600;
+  border-block: 1px solid var(--border);
+  padding-block: 0.875rem;
+  cursor: pointer;
+}
+.index button span {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--link-foreground);
+}
+.index button:hover,
+.index button:focus-visible {
+  color: var(--link-foreground);
+}
+.index button:focus-visible {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-offset);
+}
+.index > ul {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem 0.5rem;
+}
+.index strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+.index a {
+  padding: 0.3rem 0 0.3rem 0.875rem;
+  border-left: 2px solid var(--border);
+  line-height: 1.35;
+}
+.index a[aria-current] {
+  color: var(--link-foreground);
+  font-weight: 600;
+  border-color: currentColor;
+  border-left-width: 4px;
+  padding-left: calc(0.875rem - 2px);
+}
+@container reading (width < 54rem) {
+  .index button[aria-expanded="false"] + ul {
+    display: none;
+  }
+}
+@container reading (min-width:34rem) and (width < 54rem) {
+  .index > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container reading (min-width:54rem) {
+  .layout,
+  .intro {
+    grid-template-columns: clamp(12rem, 18cqw, 14rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4cqw, 3rem);
+  }
+  .intro h1 {
+    grid-column: 1/-1;
+  }
+  .intro > p:first-of-type {
+    grid-column: 2;
+  }
+  .byline {
+    grid-area: 2/1;
+    align-content: start;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .index {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    scrollbar-width: thin;
+    font-size: 0.875rem;
+  }
+  .index button {
+    display: none;
+  }
+  .index > ul {
+    padding-top: 0.5rem;
+  }
+}
+.chapter h2 {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  border-top: 2px solid var(--foreground);
+  padding-top: 1.5rem;
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.875rem);
+}
+.chapter h2 span {
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.55em;
+  font-variant-numeric: tabular-nums;
+  color: var(--link-foreground);
+}
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.375rem;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+  padding-block: clamp(2.5rem, 4vw, 4rem) clamp(3.5rem, 6vw, 6rem);
+}
+.study + .study {
+  border-top: 1px solid var(--border);
+}
+.study > h3 {
+  font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem);
+  max-width: 42rem;
+}
+.study > h3 span {
+  letter-spacing: normal;
+}
+.study > p,
+.study > details > p,
+.figure > p {
+  max-inline-size: min(65ch, 42.5rem);
+  line-height: 1.65;
+}
+.study > p:not(.question, .takeaway),
+.study > details > p {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+}
+.study > footer {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.study > footer p {
+  flex: 1 1 16rem;
+  max-width: 75ch;
+}
+.study > details {
+  border-block: 1px solid var(--border);
+  padding: 1rem 0;
+}
+.study summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.study summary:hover {
+  text-decoration: underline;
+}
+.study details[open] summary {
+  margin-bottom: 1rem;
+}
+.study h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  margin-block: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.figure > figcaption {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--link-foreground);
+}
+.figure[data-kind="live"],
+.figure[data-kind="model"] {
+  border: 0;
+  background: var(--muted);
+  padding: clamp(0.75rem, 3cqw, 2rem);
+}
+.figure[data-kind="live"] {
+  border-top: 2px solid var(--primary);
+}
+.figure[data-kind="proposal"] {
+  border-top: 1px dashed var(--foreground);
+}
+.figure blockquote {
+  font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+}
+.matrix {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.matrix :is(th, td) {
+  padding-block: 0.875rem;
+  padding-right: 1rem;
+}
+.matrix thead {
+  border-bottom: 1px solid var(--foreground);
+}
+.matrix th {
+  font-weight: 600;
+}
+.sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 1.125rem;
+}
+.sequence span {
+  color: var(--link-foreground);
+}
+.targets {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+@container study (width < 32rem) {
+  .targets {
+    flex-direction: column;
+  }
+  .targets [aria-hidden] {
+    display: inline-block;
+    transform: rotate(90deg);
+  }
+}
+.takeaway {
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+  color: var(--link-foreground);
+  font-weight: 500;
+  text-wrap: balance;
+}
+.finding,
+.mapping,
+.synthesis {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--border);
+}
+.finding h4 code {
+  display: block;
+  color: var(--link-foreground);
+  font-size: 0.875rem;
+  margin-bottom: 0.625rem;
+}
+.finding p,
+.synthesis p {
+  max-width: 42rem;
+  line-height: 1.6;
+}
+.finding > p:last-child {
+  padding-left: 1rem;
+  border-left: 2px solid var(--primary);
+}
+.synthesis dl,
+.anatomy {
+  display: grid;
+  gap: 1.5rem;
+}
+.mapping code,
+.anatomy dl {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+.synthesis dt {
+  font-weight: 600;
+}
+.synthesis dd {
+  margin-top: 0.375rem;
+}
+.mappingGraph {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0;
+}
+.mappingSource {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+.mappingSource > span:not([aria-hidden]),
+.mappingRole > span {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.mappingSwatch {
+  display: block;
+  inline-size: 2rem;
+  block-size: 2rem;
+  background: var(--primitive-sand-500);
+  border: 1px solid var(--foreground);
+}
+.mappingSource::after {
+  content: "";
+  margin-inline-start: 1rem;
+  block-size: 1rem;
+  border-inline-start: 1px solid var(--foreground);
+}
+.mappingBranches {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  padding-inline-start: 1rem;
+  margin: 0;
+  margin-inline-start: 1rem;
+  border-inline-start: 1px solid var(--foreground);
+}
+.mappingBranches > li {
+  position: relative;
+  min-inline-size: 0;
+  display: grid;
+  justify-items: stretch;
+  align-content: start;
+  gap: 0;
+}
+.mappingBranches > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1rem;
+  inset-block-start: 1em;
+  inline-size: 1rem;
+  border-block-start: 1px solid var(--foreground);
+}
+.mappingRole,
+.mappingConsumer {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.375rem;
+}
+.mappingRole > code {
+  font-weight: 600;
+  color: var(--link-foreground);
+}
+.mappingRole::after {
+  content: "";
+  block-size: 1.25rem;
+  border-inline-start: 1px solid var(--foreground);
+  margin-inline-start: 1rem;
+}
+.mappingPlate {
+  display: grid;
+  place-items: center;
+  min-block-size: 6rem;
+  padding: 0.75rem;
+  background: var(--primitive-neutral-50);
+  border: 1px solid var(--border);
+}
+@container study (min-width: 34rem) {
+  .mappingSource {
+    justify-items: center;
+    text-align: center;
+  }
+  .mappingSource::after,
+  .mappingRole::after {
+    margin-inline-start: 0;
+  }
+  .mappingBranches {
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .mappingBranches::before {
+    content: "";
+    position: absolute;
+    inset-inline: 25%;
+    inset-block-start: 0;
+    border-block-start: 1px solid var(--foreground);
+  }
+  .mappingBranches > li {
+    padding-inline: 0.75rem;
+    justify-items: stretch;
+  }
+  .mappingBranches > li::before {
+    position: static;
+    justify-self: center;
+    inline-size: 0;
+    block-size: 1rem;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--foreground);
+  }
+  .mappingRole,
+  .mappingConsumer {
+    justify-items: center;
+    text-align: center;
+  }
+  .mappingPlate {
+    inline-size: 100%;
+    max-inline-size: 15rem;
+  }
+}
+.anatomy {
+  align-items: center;
+}
+.anatomyPlate {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: clamp(0.5rem, 2cqw, 1.25rem);
+  background: var(--background);
+}
+.anatomyDrawing {
+  display: block;
+  width: 100%;
+  max-inline-size: 28rem;
+  height: auto;
+}
+.anatomyBody {
+  fill: var(--primary);
+}
+.anatomyRing {
+  stroke: var(--ring);
+}
+.anatomyGuides {
+  stroke: var(--foreground);
+}
+.anatomy dt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.anatomyWidthKey,
+.anatomyOffsetKey {
+  display: inline-block;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.anatomyWidthKey {
+  background: var(--ring);
+}
+.anatomyOffsetKey {
+  border: 1px dashed currentColor;
+  background: var(--background);
+}
+.anatomy p {
+  margin-block: 0.75rem;
+}
+.anatomy dl div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+}
+.synthesis > p {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+  text-wrap: pretty;
+}
+.synthesis dl {
+  margin-top: 1rem;
+}
+.synthesis dl div {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.questions li {
+  font-size: 1.125rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+.closing {
+  margin-top: 2rem;
+  border-top: 2px solid var(--primary);
+  padding-block: clamp(2rem, 5vw, 5rem);
+}
+.closing strong {
+  display: block;
+  font-size: clamp(2rem, 1.5rem + 2.6vw, 3.75rem);
+  color: var(--link-foreground);
+}
+.closing p {
+  font-size: 1.25rem;
+  max-width: 50ch;
+  margin-top: 1.5rem;
+}
+@container study (width < 32rem) {
+  .matrix :is(th, td) {
+    padding: 0.375rem 0;
+  }
+  .matrix tbody th {
+    font-size: 1rem;
+    color: var(--link-foreground);
+  }
+  .sequence {
+    display: grid;
+  }
+  .sequence span {
+    display: inline-block;
+    transform: rotate(90deg);
+  }
+}
+@container study (min-width:38rem) {
+  .anatomy,
+  .synthesis dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container study (min-width:52rem) {
+  .figure[data-kind="record"]:has(> table, > blockquote, > h4),
+  .finding {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .figure[data-kind="record"]:has(> table, > blockquote, > h4) > figcaption {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .figure[data-kind="record"]:has(> table, > blockquote, > h4)
+    > :not(figcaption),
+  .finding h4,
+  .finding > p:first-of-type {
+    grid-column: 1;
+  }
+  .figure[data-kind="record"]:has(> table, > blockquote, > h4) > :nth-child(2),
+  .finding h4 {
+    grid-row: 1;
+  }
+  .finding > p:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 0.9375rem;
+  }
+  .finding > p:first-of-type {
+    grid-row: 2;
+  }
+}
+@media (forced-colors: active) {
+  .mappingSwatch,
+  .mappingPlate {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+  .index a[aria-current] {
+    text-decoration: underline;
+  }
+  .anatomyDrawing {
+    forced-color-adjust: none;
+  }
+  .anatomyBody {
+    fill: CanvasText;
+  }
+  .anatomyRing {
+    stroke: Highlight;
+  }
+  .anatomyGuides {
+    stroke: CanvasText;
+  }
+  .anatomyWidthKey {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+
+/* R02: fixed, historical light specimens; surrounding text follows the theme. */
+.focusStudy,
+.focusSequence,
+.focusSequence > li {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.75rem;
+}
+.focusSequence {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 1.5rem 1rem;
+}
+.focusSequence > li {
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+}
+.focusSequence h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.focusSequence p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.focusPlate {
+  display: grid;
+  place-items: center;
+  min-block-size: 7rem;
+  min-inline-size: 0;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  color-scheme: light;
+  forced-color-adjust: none;
+}
+.focusPlate > img {
+  display: block;
+  width: min(100%, 16rem);
+  height: auto;
+}
+.focusPlate > span {
+  display: inline-grid;
+  place-items: center;
+  max-inline-size: 100%;
+  min-block-size: 3.375rem;
+  padding: 0.5rem 1.125rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.focusPlate > .focusMaia {
+  background: oklch(0.205 0 0);
+  color: oklch(0.985 0 0);
+  border-color: oklch(0.708 0 0);
+  box-shadow: 0 0 0 4.5px color-mix(in oklch, oklch(0.708 0 0) 50%, transparent);
+}
+.focusCandidate {
+  background: #00518f;
+  color: #f5fbff;
+  outline: 3px solid #0065b3;
+  outline-offset: 3px;
+}
+@container study (min-width: 34rem) {
+  .focusSequence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* R07: both tracks use the same zero-based scale (339 CSS px maximum). */
+.reflowChart {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1rem;
+  padding-block: 0.25rem 0.5rem;
+}
+.reflowChart figcaption {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.reflowRow {
+  display: grid;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+.reflowLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.reflowTrack {
+  position: relative;
+  min-inline-size: 0;
+  block-size: 1.5rem;
+  background: var(--muted);
+}
+.reflowBar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+}
+.reflowExcess {
+  position: absolute;
+  inset-block: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--validation-border) 0 2px,
+    var(--background) 2px 5px
+  );
+  border-inline-end: 1px solid var(--validation-border);
+}
+.reflowLimit {
+  position: absolute;
+  inset-block: -0.25rem;
+  border-inline-start: 2px dashed var(--foreground);
+}
+.reflowMeasure {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+@container study (min-width: 52rem) {
+  .reflowFinding > .reflowChart {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .reflowFinding > p:first-of-type {
+    grid-row: 3;
+  }
+  .reflowFinding > p:last-child {
+    grid-row: 1 / span 3;
+  }
+}
+@media (forced-colors: active) {
+  .reflowBar {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+  .reflowExcess {
+    background: repeating-linear-gradient(135deg, CanvasText 0 2px, Canvas 2px 5px);
+    border-inline-end-color: CanvasText;
+    forced-color-adjust: none;
+  }
+  .reflowLimit {
+    border-color: CanvasText;
+  }
+}
+
+/* R08: editorial evidence, with each result kept alongside its limitation. */
+.validationOverview,
+.validationMethods,
+.validationResult {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.75rem;
+}
+.validationMethods {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+}
+.validationMethods > li {
+  display: grid;
+  align-items: start;
+  min-inline-size: 0;
+  gap: 0.875rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--border);
+}
+.validationOverview h5 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.validationRef {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.validationResult > p,
+.validationLimit,
+.validationPending p {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.validationSuites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 1rem;
+  margin-block: 0.25rem;
+}
+.validationSuites dt {
+  font-weight: 600;
+}
+.validationSuites dd {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+.validationSuites strong {
+  font-size: clamp(1.75rem, 3cqw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.validationSuites dd span {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.validationLimit {
+  border-inline-start: 2px solid var(--primary);
+  padding-inline-start: 0.75rem;
+  font-size: 0.9375rem;
+}
+.validationLimit strong {
+  display: block;
+  margin-block-end: 0.25rem;
+}
+.validationPending {
+  display: grid;
+  gap: 0.5rem;
+  border-block-start: 1px dashed var(--foreground);
+  padding-block-start: 1.25rem;
+}
+@container study (min-width: 40rem) {
+  .validationMethods > li {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+}
+
+/* R09: identical response content, constrained to equivalent specimen widths. */
+.clarityComparison {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.clarityView {
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: 20rem;
+  justify-self: center;
+}
+.claritySpecimen {
+  min-inline-size: 0;
+  align-content: start;
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  padding: clamp(0.625rem, 2cqw, 1rem);
+}
+.claritySpecimen p {
+  overflow-wrap: anywhere;
+}
+.clarityAssistant {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.clarityAssistant strong {
+  color: var(--foreground);
+}
+@container study (min-width: 36rem) {
+  .clarityComparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

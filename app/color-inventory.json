@@ -1,0 +1,593 @@
+{
+  "primitives": {
+    "primitive-neutral-50": "#FBFAF9",
+    "primitive-neutral-100": "#F5F2F0",
+    "primitive-neutral-200": "#E7E1DA",
+    "primitive-neutral-300": "#D8CFC5",
+    "primitive-neutral-400": "#CABDAF",
+    "primitive-neutral-500": "#AD9A85",
+    "primitive-neutral-600": "#8D765E",
+    "primitive-neutral-700": "#625241",
+    "primitive-neutral-800": "#372E25",
+    "primitive-neutral-900": "#0C0A08",
+    "primitive-sand-50": "#F9F2EC",
+    "primitive-sand-100": "#F0E1D0",
+    "primitive-sand-200": "#DFBE9A",
+    "primitive-sand-300": "#CE9B64",
+    "primitive-sand-400": "#B27738",
+    "primitive-sand-500": "#7C5327",
+    "primitive-sand-600": "#61411F",
+    "primitive-sand-700": "#462F16",
+    "primitive-sand-800": "#2B1C0D",
+    "primitive-sand-900": "#100A05",
+    "primitive-sea-50": "#F5FBFF",
+    "primitive-sea-100": "#D2EBFE",
+    "primitive-sea-200": "#90CBF9",
+    "primitive-sea-300": "#4FABF3",
+    "primitive-sea-400": "#138BE7",
+    "primitive-sea-500": "#0065B3",
+    "primitive-sea-600": "#00518F",
+    "primitive-sea-700": "#003C6B",
+    "primitive-sea-800": "#002847",
+    "primitive-sea-900": "#001424",
+    "primitive-terracota-50": "#FAEDEB",
+    "primitive-terracota-100": "#F3D4CE",
+    "primitive-terracota-200": "#E4A295",
+    "primitive-terracota-300": "#D6705C",
+    "primitive-terracota-400": "#BB462F",
+    "primitive-terracota-500": "#833121",
+    "primitive-terracota-600": "#66261A",
+    "primitive-terracota-700": "#491B12",
+    "primitive-terracota-800": "#2D110B",
+    "primitive-terracota-900": "#100604",
+    "primitive-lime-50": "#F2FDE7",
+    "primitive-lime-100": "#E0FAC6",
+    "primitive-lime-200": "#BDF288",
+    "primitive-lime-300": "#99EB47",
+    "primitive-lime-400": "#75D317",
+    "primitive-lime-500": "#52980C",
+    "primitive-lime-600": "#40760A",
+    "primitive-lime-700": "#2E5507",
+    "primitive-lime-800": "#1C3404",
+    "primitive-lime-900": "#0A1302"
+  },
+  "endpoints": {
+    "primitive-white": "#FFFFFF",
+    "primitive-black": "#000000"
+  },
+  "roles": [
+    {
+      "group": "surfaces",
+      "items": [
+        {
+          "name": "background",
+          "usage": [
+            "Lienzo detrás de las tarjetas.",
+            "Page canvas behind cards."
+          ],
+          "standard": "primitive-neutral-50",
+          "high": "primitive-neutral-50",
+          "dark": "primitive-neutral-800",
+          "darkHigh": "primitive-neutral-900"
+        },
+        {
+          "name": "foreground",
+          "usage": [
+            "Texto principal sobre el lienzo.",
+            "Body text on the canvas."
+          ],
+          "standard": "primitive-neutral-900",
+          "high": "primitive-neutral-900",
+          "dark": "primitive-neutral-50",
+          "darkHigh": "primitive-neutral-50"
+        },
+        {
+          "name": "card",
+          "usage": [
+            "Agrupa contenido y da fondo a Checkbox vacío.",
+            "Group content and fill unchecked checkboxes."
+          ],
+          "standard": "primitive-white",
+          "high": "primitive-white",
+          "dark": "primitive-neutral-900",
+          "darkHigh": "primitive-neutral-800"
+        },
+        {
+          "name": "card-foreground",
+          "usage": [
+            "Texto sobre Card.",
+            "Text on Card."
+          ],
+          "standard": "primitive-neutral-900",
+          "high": "primitive-neutral-900",
+          "dark": "primitive-neutral-50",
+          "darkHigh": "primitive-neutral-50"
+        },
+        {
+          "name": "popover",
+          "usage": [
+            "Panel flotante de Select o Dialog.",
+            "Floating Select or Dialog panel."
+          ],
+          "standard": "primitive-neutral-50",
+          "high": "primitive-neutral-50",
+          "dark": "primitive-neutral-900",
+          "darkHigh": "primitive-black"
+        },
+        {
+          "name": "popover-foreground",
+          "usage": [
+            "Texto del panel flotante.",
+            "Text inside a floating panel."
+          ],
+          "standard": "primitive-neutral-900",
+          "high": "primitive-neutral-900",
+          "dark": "primitive-neutral-50",
+          "darkHigh": "primitive-neutral-50"
+        },
+        {
+          "name": "muted",
+          "usage": [
+            "Fondo de una zona secundaria.",
+            "Background for a secondary region."
+          ],
+          "standard": "primitive-neutral-100",
+          "high": "primitive-neutral-100",
+          "dark": "primitive-neutral-800",
+          "darkHigh": "primitive-black"
+        },
+        {
+          "name": "muted-foreground",
+          "usage": [
+            "Descripciones y ayudas de menor jerarquía.",
+            "Supporting descriptions and hints."
+          ],
+          "standard": "primitive-neutral-700",
+          "high": "primitive-neutral-800",
+          "dark": "primitive-neutral-300",
+          "darkHigh": "primitive-neutral-200"
+        },
+        {
+          "name": "border",
+          "usage": [
+            "Separa grupos de contenido.",
+            "Divide groups of content."
+          ],
+          "standard": "primitive-neutral-200",
+          "high": "primitive-neutral-200",
+          "dark": "primitive-neutral-700",
+          "darkHigh": "primitive-neutral-500"
+        }
+      ]
+    },
+    {
+      "group": "controls",
+      "items": [
+        {
+          "name": "control-background",
+          "usage": [
+            "Interior de Input, Textarea y el disparador de Select.",
+            "Fill Input, Textarea and the Select trigger."
+          ],
+          "standard": "primitive-neutral-50",
+          "high": "primitive-neutral-50",
+          "dark": "primitive-neutral-800",
+          "darkHigh": "primitive-neutral-900"
+        },
+        {
+          "name": "input",
+          "usage": [
+            "Delimita campos y casillas vacías.",
+            "Outline fields and empty checkboxes."
+          ],
+          "standard": "primitive-sand-500",
+          "high": "primitive-sand-600",
+          "dark": "primitive-sand-300",
+          "darkHigh": "primitive-sand-200"
+        },
+        {
+          "name": "control-hover-border",
+          "usage": [
+            "Señala el campo bajo el puntero.",
+            "Identify the field under the pointer."
+          ],
+          "standard": "primitive-sea-500",
+          "high": "primitive-sea-700",
+          "dark": "primitive-sea-200",
+          "darkHigh": "primitive-sea-200"
+        },
+        {
+          "name": "overlay-border",
+          "usage": [
+            "Separa la lista de Select del fondo adyacente.",
+            "Separate the Select list from its surroundings."
+          ],
+          "standard": "primitive-sand-500",
+          "high": "primitive-sand-600",
+          "dark": "primitive-sand-300",
+          "darkHigh": "primitive-sand-200"
+        },
+        {
+          "name": "ring",
+          "usage": [
+            "Indica el foco visible, incluso con error.",
+            "Show visible focus even on invalid fields."
+          ],
+          "standard": "primitive-sea-500",
+          "high": "primitive-sea-700",
+          "dark": "primitive-sea-300",
+          "darkHigh": "primitive-sea-100"
+        }
+      ]
+    },
+    {
+      "group": "selection",
+      "items": [
+        {
+          "name": "selection",
+          "usage": [
+            "Rellena la casilla marcada o parcial, Radio activo y Switch encendido.",
+            "Fill checked or mixed boxes, selected radios and on switches."
+          ],
+          "standard": "primitive-sea-500",
+          "high": "primitive-sea-700",
+          "dark": "primitive-sea-200",
+          "darkHigh": "primitive-sea-100"
+        },
+        {
+          "name": "selection-foreground",
+          "usage": [
+            "Dibuja la marca interior sobre la selección.",
+            "Draw the indicator over the selected fill."
+          ],
+          "standard": "primitive-white",
+          "high": "primitive-white",
+          "dark": "primitive-neutral-700",
+          "darkHigh": "primitive-neutral-900"
+        },
+        {
+          "name": "selection-hover",
+          "usage": [
+            "Halo al pasar sobre un control de selección.",
+            "Halo when hovering a selection control."
+          ],
+          "standard": "primitive-sand-100",
+          "high": "primitive-sand-100",
+          "dark": "primitive-sand-800",
+          "darkHigh": "primitive-sand-800"
+        },
+        {
+          "name": "selection-active",
+          "usage": [
+            "Halo durante la pulsación.",
+            "Halo while pressing a selection control."
+          ],
+          "standard": "primitive-sand-200",
+          "high": "primitive-sand-200",
+          "dark": "primitive-sand-700",
+          "darkHigh": "primitive-sand-700"
+        },
+        {
+          "name": "switch-track-off",
+          "usage": [
+            "Pista del Switch apagado y disponible.",
+            "Track of an enabled switch in the off position."
+          ],
+          "standard": "primitive-sand-500",
+          "high": "primitive-sand-600",
+          "dark": "primitive-neutral-400",
+          "darkHigh": "primitive-neutral-400"
+        },
+        {
+          "name": "switch-thumb",
+          "usage": [
+            "Pieza móvil del Switch.",
+            "Moving thumb of a switch."
+          ],
+          "standard": "primitive-white",
+          "high": "primitive-white",
+          "dark": "primitive-neutral-900",
+          "darkHigh": "primitive-neutral-900"
+        },
+        {
+          "name": "list-highlighted",
+          "usage": [
+            "Opción que se recorre en Select antes de confirmar.",
+            "Option highlighted while navigating Select before confirmation."
+          ],
+          "standard": "primitive-neutral-100",
+          "high": "primitive-neutral-100",
+          "dark": "primitive-neutral-800",
+          "darkHigh": "primitive-neutral-900"
+        },
+        {
+          "name": "list-active",
+          "usage": [
+            "Opción de Select durante la pulsación.",
+            "Select option during a press."
+          ],
+          "standard": "primitive-neutral-200",
+          "high": "primitive-neutral-200",
+          "dark": "primitive-neutral-700",
+          "darkHigh": "primitive-neutral-700"
+        }
+      ]
+    },
+    {
+      "group": "actions",
+      "items": [
+        {
+          "name": "primary",
+          "usage": [
+            "Fondo de la acción principal en reposo.",
+            "Resting fill of the main action."
+          ],
+          "standard": "primitive-sea-600",
+          "high": "primitive-sea-700",
+          "dark": "primitive-sea-400",
+          "darkHigh": "primitive-sea-200"
+        },
+        {
+          "name": "primary-foreground",
+          "usage": [
+            "Texto e icono sobre la acción principal.",
+            "Label and icon on the primary action."
+          ],
+          "standard": "primitive-sea-50",
+          "high": "primitive-sea-50",
+          "dark": "primitive-neutral-900",
+          "darkHigh": "primitive-neutral-900"
+        },
+        {
+          "name": "primary-interaction",
+          "usage": [
+            "Respuesta de Button default al pasar el puntero.",
+            "Hover feedback for the default Button."
+          ],
+          "standard": "primitive-sea-500",
+          "high": "primitive-sea-600",
+          "dark": "primitive-sea-500",
+          "darkHigh": "primitive-sea-300"
+        },
+        {
+          "name": "primary-active-inset",
+          "usage": [
+            "Sombra interior de la acción principal al pulsar en Standard.",
+            "Inset shadow on a pressed primary action in Standard."
+          ],
+          "standard": "primitive-sea-700",
+          "high": "primitive-sea-700",
+          "dark": "primitive-sea-200",
+          "darkHigh": "primitive-sea-200"
+        },
+        {
+          "name": "secondary",
+          "usage": [
+            "Fondo de una acción complementaria.",
+            "Fill of a supporting action."
+          ],
+          "standard": "primitive-sand-100",
+          "high": "primitive-sand-100",
+          "dark": "primitive-sand-500",
+          "darkHigh": "primitive-sand-700"
+        },
+        {
+          "name": "secondary-foreground",
+          "usage": [
+            "Etiqueta de la acción secundaria.",
+            "Secondary action label."
+          ],
+          "standard": "primitive-sand-900",
+          "high": "primitive-sand-900",
+          "dark": "primitive-neutral-50",
+          "darkHigh": "primitive-neutral-50"
+        },
+        {
+          "name": "secondary-interaction",
+          "usage": [
+            "Fondo al pasar sobre Button secondary.",
+            "Hover fill for a secondary Button."
+          ],
+          "standard": "primitive-sand-200",
+          "high": "primitive-sand-200",
+          "dark": "primitive-sand-600",
+          "darkHigh": "primitive-sand-600"
+        },
+        {
+          "name": "neutral-action-foreground",
+          "usage": [
+            "Texto de las variantes outline y ghost.",
+            "Text for outline and ghost variants."
+          ],
+          "standard": "primitive-sand-900",
+          "high": "primitive-sand-900",
+          "dark": "primitive-neutral-50",
+          "darkHigh": "primitive-neutral-50"
+        },
+        {
+          "name": "outline-action-border",
+          "usage": [
+            "Contorno de Button outline.",
+            "Edge of an outline Button."
+          ],
+          "standard": "primitive-sand-400",
+          "high": "primitive-sand-600",
+          "dark": "primitive-sand-300",
+          "darkHigh": "primitive-sand-200"
+        },
+        {
+          "name": "outline-action-interaction",
+          "usage": [
+            "Fondo al pasar sobre outline.",
+            "Hover fill for outline actions."
+          ],
+          "standard": "primitive-sand-100",
+          "high": "primitive-sand-100",
+          "dark": "primitive-sand-800",
+          "darkHigh": "primitive-sand-600"
+        },
+        {
+          "name": "ghost-interaction",
+          "usage": [
+            "Hace visible la superficie de ghost al pasar.",
+            "Reveal the ghost surface on hover."
+          ],
+          "standard": "primitive-neutral-200",
+          "high": "primitive-neutral-300",
+          "dark": "primitive-neutral-700",
+          "darkHigh": "primitive-neutral-700"
+        },
+        {
+          "name": "link-foreground",
+          "usage": [
+            "Tinta de Button link en reposo.",
+            "Resting ink of a link-style Button."
+          ],
+          "standard": "primitive-sea-600",
+          "high": "primitive-sea-700",
+          "dark": "primitive-sea-200",
+          "darkHigh": "primitive-sea-100"
+        },
+        {
+          "name": "link-interaction",
+          "usage": [
+            "Destaca Button link al pasar o pulsar.",
+            "Emphasise a link-style Button on hover or press."
+          ],
+          "standard": "primitive-sea-500",
+          "high": "primitive-sea-600",
+          "dark": "primitive-sea-300",
+          "darkHigh": "primitive-sea-200"
+        }
+      ]
+    },
+    {
+      "group": "destructive",
+      "items": [
+        {
+          "name": "destructive",
+          "usage": [
+            "Borde de Badge con aria-invalid.",
+            "Border of a Badge with aria-invalid."
+          ],
+          "standard": "primitive-terracota-600",
+          "high": "primitive-terracota-600",
+          "dark": "primitive-terracota-200",
+          "darkHigh": "primitive-terracota-200"
+        },
+        {
+          "name": "destructive-surface",
+          "usage": [
+            "Fondo de Button y Badge destructivos en reposo.",
+            "Resting surface of destructive Button and Badge."
+          ],
+          "standard": "primitive-terracota-100",
+          "high": "primitive-terracota-100",
+          "dark": "primitive-terracota-500",
+          "darkHigh": "primitive-terracota-600"
+        },
+        {
+          "name": "destructive-foreground",
+          "usage": [
+            "Texto sobre la superficie destructiva.",
+            "Text on the destructive surface."
+          ],
+          "standard": "primitive-terracota-600",
+          "high": "primitive-terracota-600",
+          "dark": "primitive-terracota-50",
+          "darkHigh": "primitive-terracota-50"
+        },
+        {
+          "name": "destructive-interaction",
+          "usage": [
+            "Respuesta al pasar sobre una acción destructiva.",
+            "Hover feedback for a destructive action."
+          ],
+          "standard": "primitive-terracota-400",
+          "high": "primitive-terracota-500",
+          "dark": "primitive-terracota-600",
+          "darkHigh": "primitive-terracota-500"
+        }
+      ]
+    },
+    {
+      "group": "feedback",
+      "items": [
+        {
+          "name": "validation-border",
+          "usage": [
+            "Identifica el control con un error.",
+            "Identify the invalid control."
+          ],
+          "standard": "primitive-terracota-400",
+          "high": "primitive-terracota-400",
+          "dark": "primitive-terracota-300",
+          "darkHigh": "primitive-terracota-200"
+        },
+        {
+          "name": "validation-message",
+          "usage": [
+            "Texto de error asociado al campo.",
+            "Error text associated with the field."
+          ],
+          "standard": "primitive-terracota-400",
+          "high": "primitive-terracota-500",
+          "dark": "primitive-terracota-100",
+          "darkHigh": "primitive-terracota-100"
+        },
+        {
+          "name": "disabled-foreground",
+          "usage": [
+            "Mantiene legible el contenido inactivo.",
+            "Keep disabled content readable."
+          ],
+          "standard": "primitive-neutral-700",
+          "high": "primitive-neutral-800",
+          "dark": "primitive-neutral-400",
+          "darkHigh": "primitive-neutral-400"
+        },
+        {
+          "name": "disabled-border",
+          "usage": [
+            "Delimita controles deshabilitados.",
+            "Outline disabled controls."
+          ],
+          "standard": "primitive-neutral-700",
+          "high": "primitive-neutral-800",
+          "dark": "primitive-neutral-500",
+          "darkHigh": "primitive-neutral-500"
+        }
+      ]
+    }
+  ],
+  "geometry": {
+    "focus-width": "2px",
+    "focus-offset": "2px",
+    "selection-layer-extent": "4px"
+  },
+  "radius": "0.625rem",
+  "radii": {
+    "radius-sm": "calc(var(--radius) * 0.6)",
+    "radius-md": "calc(var(--radius) * 0.8)",
+    "radius-lg": "var(--radius)",
+    "radius-xl": "calc(var(--radius) * 1.4)",
+    "radius-2xl": "calc(var(--radius) * 1.8)",
+    "radius-3xl": "calc(var(--radius) * 2.2)",
+    "radius-4xl": "calc(var(--radius) * 2.6)"
+  },
+  "fonts": {
+    "font-heading": "var(--font-ui-sans)",
+    "font-sans": "var(--font-ui-sans)",
+    "font-mono": "var(--font-ui-mono)"
+  },
+  "families": {
+    "font-ui-sans": {
+      "file": "atkinson-hyperlegible-next.ttf",
+      "weight": "200 800"
+    },
+    "font-ui-mono": {
+      "file": "atkinson-hyperlegible-mono.ttf",
+      "weight": "200 800"
+    }
+  }
+}

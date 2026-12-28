@@ -1,0 +1,6 @@
+.palette {
+  /* Neutral/700 from docs/figma/primitive-colors.tokens.json. */
+  --neutral-700: #625241;
+  --disabled-foreground: var(--neutral-700);
+  --disabled-border: var(--neutral-700);
+}

@@ -1,0 +1,6 @@
+.colors {
+  /* Existing neutral/100 and neutral/200 from the Figma primitive export. */
+  --interaction-hover: #f5f2f0;
+  --interaction-active: #e7e1da;
+  --selection: #0065b3;
+}

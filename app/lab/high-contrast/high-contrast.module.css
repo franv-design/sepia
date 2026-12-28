@@ -1,0 +1,93 @@
+@layer components {
+  .lab {
+    max-inline-size: 98rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--background);
+    color: var(--foreground);
+    padding: clamp(.75rem, 2vw, 1.5rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    min-inline-size: 0;
+  }
+
+  .surface {
+    background: var(--lab-surface);
+    padding: 1rem;
+    border-radius: var(--radius);
+  }
+
+  .table {
+    width: 100%;
+    text-align: start;
+  }
+
+  .table :is(th, td) {
+    padding: .3rem .4rem;
+    text-align: start;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .sample {
+    display: inline-block;
+    min-inline-size: 3rem;
+    text-align: center;
+    border-radius: .25rem;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+
+  .buttonSample {
+    display: grid;
+    justify-items: start;
+    gap: .25rem;
+  }
+
+  .buttonSample [data-preview] {
+    pointer-events: none;
+  }
+
+  .panel [data-preview]:where(:not(:disabled, [data-variant="link"]):is([data-preview="hover"], [data-preview^="active"])) {
+    background: var(--_button-interaction);
+
+    &:where([data-variant="destructive"]) { color: var(--destructive-interaction-ink); }
+  }
+
+  .panel [data-preview^="active"]:where(:not([data-variant="link"])) {
+    box-shadow: inset 0 2px var(--_button-inset);
+  }
+
+  .panel [data-preview]:is([data-preview="hover"], [data-preview^="active"])[data-variant="link"] {
+    color: var(--link-interaction);
+  }
+
+  .panel [data-preview^="active"][data-variant="link"] {
+    text-decoration-thickness: 2px;
+  }
+
+  .panel [data-preview$="focus"] {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel[data-contrast="standard"]:not([data-motion="reduce"]) [data-preview^="active"]:not([data-variant="link"]) {
+      --_button-shift: 1px;
+    }
+  }
+}

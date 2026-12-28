@@ -1,0 +1,115 @@
+.figure {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(0.75rem, 3%, 1.25rem);
+  background: var(--muted);
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 1.25rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.example {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.plate {
+  display: grid;
+  place-items: center;
+  min-block-size: calc(3.75rem + 42px);
+}
+
+.box {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: 3.75rem;
+  block-size: 3.75rem;
+  border: 3px solid var(--selection);
+  border-radius: 18px;
+  background: var(--selection);
+  color: var(--selection-foreground);
+}
+
+.box svg {
+  inline-size: 3rem;
+  block-size: 3rem;
+}
+
+.target {
+  position: absolute;
+  /* The real pseudo-element is positioned from the padding edge. */
+  inset: -18px;
+  border: 1px dashed var(--foreground);
+  pointer-events: none;
+}
+
+.box[data-geometry-kind="focus"] {
+  outline: calc(var(--focus-width) * 3) solid var(--ring);
+  outline-offset: calc(var(--focus-offset) * 3);
+}
+
+.box[data-geometry-kind="press"] {
+  box-shadow: 0 0 0 calc(var(--selection-layer-extent) * 3) var(--selection-active);
+}
+
+.values {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.values > div {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.values dt {
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.values dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+@media (forced-colors: active) {
+  .box {
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .target {
+    border-color: CanvasText;
+  }
+
+  .box[data-geometry-kind="focus"] {
+    outline-color: Highlight;
+  }
+
+  .box[data-geometry-kind="press"] {
+    box-shadow: none;
+    outline: calc(var(--selection-layer-extent) * 3) solid Highlight;
+  }
+}

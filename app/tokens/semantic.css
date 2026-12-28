@@ -1,0 +1,230 @@
+/* Shared by Standard Light and Standard Dark. */
+:root {
+    --focus-width: 2px;
+    --focus-offset: 2px;
+    --selection-layer-extent: 4px;
+}
+
+/* Standard Light. */
+:root,
+[data-standard-light] {
+    --background: var(--primitive-neutral-50);
+    --control-background: var(--primitive-neutral-50);
+    --foreground: var(--primitive-neutral-900);
+    --card: var(--primitive-white);
+    --card-foreground: var(--primitive-neutral-900);
+    --popover: var(--primitive-neutral-50);
+    --popover-foreground: var(--primitive-neutral-900);
+    --primary-foreground: var(--primitive-sea-50);
+    --secondary: var(--primitive-sand-100);
+    --secondary-foreground: var(--primitive-sand-900);
+    --muted: var(--primitive-neutral-100);
+    --accent: var(--primitive-sea-100);
+    --accent-foreground: var(--primitive-neutral-900);
+    --destructive: var(--primitive-terracota-600);
+    --border: var(--primitive-neutral-200);
+    --button-active-inset-offset: 2px;
+    --button-active-content-shift: 1px;
+    --primary-active-inset: var(--primitive-sea-700);
+    --secondary-active-inset: color-mix(in srgb, var(--primitive-black) 28%, transparent);
+    --destructive-active-inset: color-mix(in srgb, var(--primitive-black) 28%, transparent);
+    --ghost-active-inset: color-mix(in srgb, var(--primitive-black) 28%, transparent);
+    --secondary-interaction: var(--primitive-sand-200);
+    --primary-interaction-ink: var(--primitive-sea-50);
+    --secondary-interaction-ink: var(--primitive-sand-900);
+    --destructive-surface: var(--primitive-terracota-100);
+    --destructive-foreground: var(--primitive-terracota-600);
+    --destructive-interaction-ink: var(--primitive-terracota-50);
+    --neutral-action-foreground: var(--primitive-sand-900);
+    --outline-action-interaction: var(--primitive-sand-100);
+    --selection-foreground: var(--primitive-white);
+    --switch-thumb: var(--primitive-white);
+    --selection-hover: var(--primitive-sand-100);
+    --selection-active: var(--primitive-sand-200);
+    --list-highlighted: var(--primitive-neutral-100);
+    --list-active: var(--primitive-neutral-200);
+    --validation-border: var(--primitive-terracota-400);
+    --primary: var(--primitive-sea-600);
+    --muted-foreground: var(--primitive-neutral-700);
+    --input: var(--primitive-sand-500);
+    --overlay-border: var(--primitive-sand-500);
+    --ring: var(--primitive-sea-500);
+    --primary-interaction: var(--primitive-sea-500);
+    --destructive-interaction: var(--primitive-terracota-400);
+    --outline-action-border: var(--primitive-sand-400);
+    --ghost-interaction: var(--primitive-neutral-200);
+    --link-foreground: var(--primitive-sea-600);
+    --link-interaction: var(--primitive-sea-500);
+    --selection: var(--primitive-sea-500);
+    --switch-track-off: var(--primitive-sand-500);
+    --control-hover-border: var(--primitive-sea-500);
+    --validation-message: var(--primitive-terracota-400);
+    --disabled-foreground: var(--primitive-neutral-700);
+    --disabled-border: var(--primitive-neutral-700);
+}
+
+/* BR.2B · D. Color only. Keep shared geometry and interaction rules. */
+@scope (.dark, [data-adaptive-scheme="dark"]) to ([data-standard-light]) {
+  :scope, :where([data-contrast="standard"], [data-contrast="diagnostic"]) {
+    --background: var(--primitive-neutral-800);
+    --control-background: var(--primitive-neutral-800);
+    --foreground: var(--primitive-neutral-50);
+    --card: var(--primitive-neutral-900);
+    --card-foreground: var(--primitive-neutral-50);
+    --popover: var(--primitive-neutral-900);
+    --popover-foreground: var(--primitive-neutral-50);
+    --primary: var(--primitive-sea-400);
+    --primary-foreground: var(--primitive-neutral-900);
+    --secondary: var(--primitive-sand-500);
+    --secondary-foreground: var(--primitive-neutral-50);
+    --muted: var(--primitive-neutral-800);
+    --muted-foreground: var(--primitive-neutral-300);
+    --accent: var(--primitive-sea-700);
+    --accent-foreground: var(--primitive-neutral-50);
+    --destructive: var(--primitive-terracota-200);
+    --border: var(--primitive-neutral-700);
+    --input: var(--primitive-sand-300);
+    --overlay-border: var(--primitive-sand-300);
+    --ring: var(--primitive-sea-300);
+    --primary-interaction: var(--primitive-sea-500);
+    --button-active-inset-offset: -2px;
+    --button-active-content-shift: -1px;
+    --primary-active-inset: var(--primitive-sea-200);
+    --secondary-active-inset: var(--primitive-sand-300);
+    --destructive-active-inset: var(--primitive-terracota-300);
+    --ghost-active-inset: var(--primitive-neutral-300);
+    --secondary-interaction: var(--primitive-sand-600);
+    --primary-interaction-ink: var(--primitive-sea-50);
+    --secondary-interaction-ink: var(--primitive-sand-50);
+    --destructive-surface: var(--primitive-terracota-500);
+    --destructive-foreground: var(--primitive-terracota-50);
+    --destructive-interaction: var(--primitive-terracota-600);
+    --neutral-action-foreground: var(--primitive-neutral-50);
+    --outline-action-border: var(--primitive-sand-300);
+    --outline-action-interaction: var(--primitive-sand-800);
+    --ghost-interaction: var(--primitive-neutral-700);
+    --link-foreground: var(--primitive-sea-200);
+    --link-interaction: var(--primitive-sea-300);
+    --selection: var(--primitive-sea-200);
+    --selection-foreground: var(--primitive-neutral-700);
+    --switch-track-off: var(--primitive-neutral-400);
+    --switch-thumb: var(--primitive-neutral-900);
+    --selection-hover: var(--primitive-sand-800);
+    --selection-active: var(--primitive-sand-700);
+    --list-highlighted: var(--primitive-neutral-800);
+    --list-active: var(--primitive-neutral-700);
+    --control-hover-border: var(--primitive-sea-200);
+    --validation-border: var(--primitive-terracota-300);
+    --validation-message: var(--primitive-terracota-100);
+    --disabled-foreground: var(--primitive-neutral-400);
+    --disabled-border: var(--primitive-neutral-500);
+    --destructive-interaction-ink: var(--primitive-terracota-50);
+  }
+
+  /* BR.3 candidate */
+  @media (forced-colors: none) {
+    [data-slot="dialog-content"][data-contrast="high"] {
+      outline: 2px solid var(--overlay-border);
+      outline-offset: 0;
+    }
+    body:has([data-playground][data-contrast="high"]) { background-color: var(--primitive-neutral-900); }
+    :scope:where([data-contrast="high"], [data-contrast="hc-b"]),
+    :where([data-contrast="high"], [data-contrast="hc-b"]) {
+      --background: var(--primitive-neutral-900);
+      --card: var(--primitive-neutral-800);
+      --popover: var(--primitive-black);
+      --muted: var(--primitive-black);
+      --control-background: var(--primitive-neutral-900);
+      --border: var(--primitive-neutral-500);
+      --muted-foreground: var(--primitive-neutral-200);
+      --primary: var(--primitive-sea-200);
+      --primary-interaction: var(--primitive-sea-300);
+      --primary-interaction-ink: var(--primitive-neutral-900);
+      --secondary: var(--primitive-sand-700);
+      --secondary-foreground: var(--primitive-neutral-50);
+      --secondary-interaction: var(--primitive-sand-600);
+      --secondary-interaction-ink: var(--primitive-sand-50);
+      --destructive-surface: var(--primitive-terracota-600);
+      --destructive-foreground: var(--primitive-terracota-50);
+      --destructive-interaction: var(--primitive-terracota-500);
+      --destructive-interaction-ink: var(--primitive-terracota-50);
+      --outline-action-interaction: var(--primitive-sand-600);
+      --outline-action-border: var(--primitive-sand-200);
+      --ghost-interaction: var(--primitive-neutral-700);
+      --link-foreground: var(--primitive-sea-100);
+      --link-interaction: var(--primitive-sea-200);
+      --input: var(--primitive-sand-200);
+      --overlay-border: var(--primitive-sand-200);
+      --ring: var(--primitive-sea-100);
+      --selection: var(--primitive-sea-100);
+      --selection-foreground: var(--primitive-neutral-900);
+      --validation-border: var(--primitive-terracota-200);
+      --list-highlighted: var(--primitive-neutral-900);
+      --list-active: var(--primitive-neutral-700);
+      --_hc-primary-fill: var(--primitive-sea-600);
+      --_hc-secondary-fill: var(--primitive-sand-300);
+      --_hc-secondary-ink: var(--primitive-sand-900);
+      --_hc-destructive-fill: var(--primitive-terracota-200);
+      --_hc-destructive-ink: var(--primitive-terracota-900);
+      --_hc-outline-ink: var(--primitive-sand-900);
+      --_hc-ghost-fill: var(--primitive-neutral-200);
+      --_hc-ghost-ink: var(--primitive-neutral-900);
+    }
+  }
+}
+
+[data-standard-light] { color-scheme: light; }
+[data-adaptive-scheme="dark"] { color-scheme: dark; }
+
+/* Contrast scopes share the light contract. A dark scheme boundary keeps its own mapping. */
+@scope (:root:not(.dark, [data-adaptive-scheme="dark"]), [data-standard-light]) to (.dark, [data-adaptive-scheme="dark"]) {
+  :where([data-contrast="standard"], [data-contrast="diagnostic"]) {
+    --primary: var(--primitive-sea-600);
+    --muted-foreground: var(--primitive-neutral-700);
+    --input: var(--primitive-sand-500);
+    --overlay-border: var(--primitive-sand-500);
+    --ring: var(--primitive-sea-500);
+    --primary-interaction: var(--primitive-sea-500);
+    --destructive-interaction: var(--primitive-terracota-400);
+    --outline-action-border: var(--primitive-sand-400);
+    --ghost-interaction: var(--primitive-neutral-200);
+    --link-foreground: var(--primitive-sea-600);
+    --link-interaction: var(--primitive-sea-500);
+    --selection: var(--primitive-sea-500);
+    --switch-track-off: var(--primitive-sand-500);
+    --control-hover-border: var(--primitive-sea-500);
+    --validation-message: var(--primitive-terracota-400);
+    --disabled-foreground: var(--primitive-neutral-700);
+    --disabled-border: var(--primitive-neutral-700);
+  }
+  @media (forced-colors: none) {
+    :scope:where([data-contrast="high"], [data-contrast="hc-b"]),
+    :where([data-contrast="high"], [data-contrast="hc-b"]) {
+      --_hc-primary-fill: var(--primitive-sea-900);
+      --_hc-secondary-fill: var(--primitive-sand-600);
+      --_hc-secondary-ink: var(--primitive-sand-50);
+      --_hc-destructive-fill: var(--primitive-terracota-700);
+      --_hc-destructive-ink: var(--primitive-terracota-50);
+      --_hc-outline-ink: var(--primitive-sand-50);
+      --_hc-ghost-fill: var(--primitive-neutral-800);
+      --_hc-ghost-ink: var(--primitive-sand-50);
+      --muted-foreground: var(--primitive-neutral-800);
+      --primary: var(--primitive-sea-700);
+      --primary-interaction: var(--primitive-sea-600);
+      --outline-action-border: var(--primitive-sand-600);
+      --input: var(--primitive-sand-600);
+      --overlay-border: var(--primitive-sand-600);
+      --ring: var(--primitive-sea-700);
+      --control-hover-border: var(--primitive-sea-700);
+      --validation-message: var(--primitive-terracota-500);
+      --selection: var(--primitive-sea-700);
+      --switch-track-off: var(--primitive-sand-600);
+      --link-foreground: var(--primitive-sea-700);
+      --link-interaction: var(--primitive-sea-600);
+      --disabled-foreground: var(--primitive-neutral-800);
+      --disabled-border: var(--primitive-neutral-800);
+      --ghost-interaction: var(--primitive-neutral-300);
+      --destructive-interaction: var(--primitive-terracota-500);
+    }
+  }
+}

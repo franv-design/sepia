@@ -1,0 +1,372 @@
+.preview {
+  display: grid;
+  min-inline-size: 0;
+  justify-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.preview output {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--border);
+}
+
+.variant {
+  display: grid;
+  grid-template-rows: auto minmax(3rem, 1fr) auto;
+  align-items: start;
+  min-inline-size: 0;
+  gap: 0.375rem;
+  padding-block: 0.875rem;
+  border-block-end: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.variantButton {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+}
+
+.variantIntent {
+  color: var(--muted-foreground);
+}
+
+/* Read the size ladder in rows. Controls remain at their native dimensions. */
+.sizeAtlas {
+  container: sizeAtlas / inline-size;
+  min-inline-size: 0;
+}
+
+.sizeList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--border);
+}
+
+.sizeRow {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.sizeLabel {
+  display: grid;
+  align-content: center;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.sizeLabel > span {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.sizePair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+  gap: 0.75rem 1rem;
+}
+
+.sizeText,
+.sizeIcon {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sizeIcon code {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+@container sizeAtlas (min-width: 24rem) {
+  .sizeRow {
+    grid-template-columns: minmax(5rem, 1fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .sizePair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* Fields remain at realistic line lengths, independent of the catalog column. */
+.editorField {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  min-inline-size: 0;
+  justify-self: center;
+}
+
+.editorMulti {
+  max-inline-size: 32rem;
+}
+
+.validationSpecimen {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1.25rem;
+  padding: 1rem;
+  background: var(--card);
+  border-block: 1px solid var(--border);
+  container: validationSpecimen / inline-size;
+}
+
+.validationLayout {
+  display: grid;
+  min-inline-size: 0;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.validationField {
+  min-inline-size: 0;
+  max-inline-size: 24rem;
+  inline-size: 100%;
+}
+
+.validationLegend {
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.validationLegend > div {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.125rem 0.75rem;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.validationLegend dt,
+.validationLegend dd {
+  grid-column: 2;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.validationLegend dt {
+  font-weight: 500;
+}
+
+.validationLegend dd {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.validationMark {
+  grid-row: 1 / span 2;
+  display: block;
+  justify-self: center;
+  inline-size: 1.625rem;
+  block-size: 1rem;
+  border: 1px solid var(--validation-border);
+  border-radius: var(--radius);
+  background: var(--control-background);
+}
+
+.focusMark {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-offset);
+}
+
+.availability {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem 1.5rem;
+  max-inline-size: 38rem;
+  border-block: 1px solid var(--border);
+  padding-block: 1rem;
+}
+
+.availability > div {
+  display: grid;
+  min-inline-size: 0;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.availability p {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+@container validationSpecimen (min-width: 32rem) {
+  .validationLayout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .validationMark {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .focusMark {
+    outline-color: Highlight;
+  }
+}
+
+/* Hierarchy and availability are presentation concerns, not control variants. */
+.selectionSample {
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  min-inline-size: 0;
+  justify-self: center;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.selectionWide {
+  max-inline-size: none;
+}
+
+.selectionGroup {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.selectionParent {
+  padding-block-end: 0.5rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.selectionChildren {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.875rem;
+  margin-inline-start: 0.625rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--border);
+}
+
+.selectionHeading {
+  font-weight: 500;
+}
+
+.selectionCompact {
+  max-inline-size: 24rem;
+}
+
+@media (forced-colors: active) {
+  .selectionParent,
+  .selectionChildren {
+    border-color: CanvasText;
+  }
+}
+
+/* Overlay demonstrations retain the real trigger and portal. */
+.overlaySample {
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 15rem;
+  min-inline-size: 0;
+  justify-self: center;
+  gap: 0.875rem;
+}
+
+.overlayOutcome {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.25rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.outcomeLabel {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.profileSample {
+  display: flex;
+  flex-wrap: wrap;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  min-inline-size: 0;
+  justify-self: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profileSample output {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.profileSample strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.messageSample {
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  min-inline-size: 0;
+  justify-self: center;
+  gap: 0.875rem;
+}
+
+.messageSample > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.messageActions {
+  display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.875rem;
+}
+
+.messageActions output {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

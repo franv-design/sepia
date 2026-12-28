@@ -1,0 +1,358 @@
+.workspace {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(14rem, 19rem) minmax(0, 1fr);
+  min-block-size: 35rem;
+  flex: 1;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  border-block-end: 1px solid var(--border);
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+}
+
+.topbar h1 {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.topbar p,
+.auxiliary {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.history {
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-inline-end: 1px solid var(--border);
+  background: var(--control-background);
+}
+
+.history[hidden] {
+  display: none;
+}
+
+.workspace[data-history-open="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.history h2 {
+  padding-inline: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.historyList {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  overflow-y: auto;
+  padding: 0.25rem;
+}
+
+.history .newButton,
+.history .threadButton {
+  inline-size: 100%;
+  justify-content: start;
+  white-space: normal;
+  text-align: start;
+}
+
+@layer components {
+  .threadButton {
+    --_button-active-scale: 1;
+  }
+
+  .threadButton[aria-current="true"] {
+    background: var(--muted);
+  }
+}
+
+.threadButton[aria-current="true"] {
+  font-weight: 700;
+}
+
+.threadCheck {
+  visibility: hidden;
+  color: var(--selection);
+}
+
+.threadButton[aria-current="true"] .threadCheck {
+  visibility: visible;
+}
+
+.threadButton:is(:active, [data-touch-active]) .threadCheck {
+  color: currentColor;
+}
+
+@media (forced-colors: active) {
+  .threadButton[aria-current="true"]:not(:active, [data-touch-active]) {
+    /* Keep the system selection pair together, including behind the label. */
+    forced-color-adjust: none;
+    background: SelectedItem;
+    color: SelectedItemText;
+    border-color: ButtonText;
+  }
+
+  .threadCheck {
+    color: currentColor;
+  }
+}
+
+@media (forced-colors: active) and (hover: hover) {
+  .threadButton:hover:not(:active, [data-touch-active]) {
+    border-style: dotted;
+  }
+}
+
+
+
+.main {
+  display: grid;
+  min-inline-size: 0;
+  min-block-size: 0;
+  grid-template-rows: auto minmax(8rem, 1fr) auto;
+}
+
+.threadHeader,
+.composerInner,
+.transcript {
+  inline-size: min(100%, 51rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.threadHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+
+.threadHeader h2 {
+  min-inline-size: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.viewport {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
+  border-block: 1px solid var(--border);
+}
+
+.viewport:focus-visible {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: calc(-1px - var(--focus-width));
+}
+
+.transcript {
+  display: grid;
+  gap: 2rem;
+  padding-block: 1.5rem;
+}
+
+.turn {
+  display: grid;
+  gap: 1rem;
+}
+
+.user {
+  justify-self: end;
+  max-inline-size: min(100%, 39rem);
+  display: grid;
+  gap: 0.375rem;
+}
+
+.user h3 {
+  text-align: end;
+}
+
+.user p {
+  background: var(--muted);
+  border-radius: var(--radius-2xl);
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+}
+
+.reply,
+.block,
+.reading,
+.empty {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reading {
+  min-inline-size: 0;
+}
+
+[data-legibility="enhanced"] .reading {
+  gap: 1em;
+}
+
+[data-structured="true"] .transcript {
+  gap: calc(var(--spacing) * 10);
+}
+
+[data-structured="true"] .turn {
+  gap: calc(var(--spacing) * 6);
+}
+
+[data-structured="true"] .block {
+  gap: calc(var(--spacing) * 2);
+}
+
+[data-structured="true"] .block h4 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+[data-structured="true"] .actions {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: calc(var(--spacing) * 3);
+}
+
+.reply h3,
+.user h3 {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.reply h3 span {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.block h4 {
+  font-weight: 700;
+}
+
+.block ul {
+  display: grid;
+  gap: 0.375rem;
+  list-style: disc;
+  padding-inline-start: 1.5em;
+}
+
+.reply .resource {
+  white-space: normal;
+  text-align: start;
+  padding-inline: 0;
+}
+
+.actions,
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions .messageAction[aria-pressed="true"]:not(:focus-visible) {
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
+}
+
+.suggestions button {
+  white-space: normal;
+  text-align: start;
+}
+
+.empty h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.empty p {
+  color: var(--muted-foreground);
+  max-inline-size: 55ch;
+}
+
+.error {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.error p {
+  color: var(--validation-message);
+}
+
+.composerInner {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 0.75rem 1rem;
+}
+
+.labelRow,
+.composerControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.status {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.composer textarea {
+  min-block-size: 3.5rem;
+  max-block-size: 11rem;
+  resize: vertical;
+}
+
+.composer button {
+  white-space: normal;
+}
+
+@media (max-width: 46rem), (max-height: 42rem) {
+  .workspace {
+    flex: none;
+    block-size: auto;
+    min-block-size: 100dvh;
+    grid-template: auto auto minmax(34rem, auto) / minmax(0, 1fr);
+  }
+
+  .workspace[data-history-open="false"] {
+    grid-template-rows: auto minmax(34rem, auto);
+  }
+
+  .main {
+    grid-template-rows: auto minmax(12rem, min(55dvh, 30rem)) auto;
+  }
+
+  .viewport {
+    overscroll-behavior-y: auto;
+  }
+
+  .history {
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .historyList {
+    max-block-size: 8rem;
+  }
+}

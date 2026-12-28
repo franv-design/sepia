@@ -1,0 +1,35 @@
+/* Referencias estáticas. Los controles reales usan component-states.css. */
+[data-dark-d] [data-sample] { pointer-events: none; }
+[data-dark-d] [data-original] { --outline-action-border: var(--primitive-sand-500); }
+
+@media (forced-colors: none) {
+  [data-dark-d] [data-sample]:is([data-sample="hover"], [data-sample="active"]:not([data-preview])):not(.adaptive-button-link) {
+    background: var(--_button-interaction);
+  }
+  [data-dark-d] .adaptive-button-default:is([data-sample="hover"], [data-sample="active"]:not([data-preview])) {
+    color: var(--primary-interaction-ink);
+  }
+  [data-dark-d] .adaptive-button-secondary:is([data-sample="hover"], [data-sample="active"]:not([data-preview])) {
+    color: var(--secondary-interaction-ink);
+  }
+  [data-dark-d] .adaptive-button-destructive:is([data-sample="hover"], [data-sample="active"]:not([data-preview])) {
+    color: var(--destructive-interaction-ink);
+  }
+  [data-dark-d] .adaptive-button-link:is([data-sample="hover"], [data-sample="active"]:not([data-preview])) {
+    color: var(--link-interaction);
+  }
+  [data-dark-d] [data-sample="active"]:not([data-preview]):not(.adaptive-button-link) {
+    box-shadow: inset 0 var(--button-active-inset-offset) var(--_button-inset);
+  }
+  [data-dark-d] .adaptive-button-link[data-sample="active"]:not([data-preview]) { text-decoration-thickness: 2px; }
+  [data-dark-d] [data-sample="focus"] {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-dark-d]:not([data-motion="reduce"]) [data-sample="active"]:not([data-preview]):not(.adaptive-button-link) {
+    --_button-shift: var(--_button-press-shift, var(--button-active-content-shift));
+  }
+}

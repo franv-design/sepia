@@ -1,0 +1,284 @@
+.lab {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  display: grid;
+  gap: 2rem;
+  overflow-wrap: anywhere;
+}
+.lab h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; }
+.lab h2 { font-size: 1.375rem; font-weight: 700; }
+.lab h3, .lab legend { font-weight: 700; }
+.lab section, .form, .matrix { display: grid; gap: 1rem; min-inline-size: 0; }
+.lab section > button, .form button[type="submit"] {
+  justify-self: start;
+  white-space: normal;
+  text-align: start;
+  height: auto;
+  min-height: 2.25rem;
+  max-inline-size: 100%;
+}
+.nav, .choice { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.nav a { text-decoration: underline; text-underline-offset: .2em; }
+.nav a:focus-visible, .settings select:focus-visible {
+  outline: 2px solid #0065b3;
+  outline-offset: 2px;
+}
+.grid, .settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.settings { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.settings > div { display: grid; align-content: start; gap: .25rem; min-inline-size: 0; }
+.settings select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.25rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  padding: .25rem .5rem;
+  background: var(--background);
+}
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: clamp(.875rem, 3vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-radius: .875rem;
+  background: var(--background);
+}
+.panel[data-host="Blanco"] { background: white; }
+.panel[data-host="Neutral/50"] { background: #fbfaf9; }
+.panel[data-host="Muted"] { background: #f5f2f0; }
+.panel[data-host="Sand/50"] { background: #f9f2ec; }
+.panel[data-host="Sand/100"] { background: #f0e1d0; }
+.panel[data-host="Sand/200"] {
+  --disabled-foreground: var(--primitive-neutral-800);
+  --disabled-border: var(--primitive-neutral-800);
+  background: #dfbe9a;
+}
+.field { display: grid; gap: .375rem; min-inline-size: 0; }
+.field :global([data-slot="field-label"]) { display: block; line-height: 1.35; }
+.field :global([data-slot="field-label"]) span { margin-inline-start: .35em; }
+.field p, .form output, .reading { font-size: .875rem; }
+.field[data-orientation="horizontal"] {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .75rem;
+  align-items: center;
+  justify-content: start;
+}
+.field[data-orientation="horizontal"] p { grid-column: 2; }
+
+/* Bound the Maia sample in this composition as Radix inserts the value on hydration. */
+.panel[data-model="maia"] .field[data-orientation="vertical"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.panel[data-model="maia"] .field > :global([data-slot="select-trigger"]) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 2.25rem;
+  padding-block: .4375rem;
+  white-space: normal;
+  text-align: start;
+}
+.panel[data-model="maia"] .field :global([data-slot="select-value"]) {
+  display: block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+}
+
+.error { display: flex; align-items: baseline; gap: .375rem; color: var(--form-error-foreground, var(--destructive)); }
+.error svg { flex: none; align-self: start; margin-block-start: .15em; }
+.reading { display: grid; gap: .5rem; }
+.reading dt { font-weight: 600; }
+.reading > div:has(dd:empty) { border-block-start: 1px solid var(--border); padding-block-start: .5rem; }
+
+.tokens {
+  composes: palette from "../disabled.module.css";
+  composes: colors from "../interaction.module.css";
+  --input: #7c5327;
+  --foreground: #0c0a08;
+  --background: #fbfaf9;
+  --muted: #f5f2f0;
+  --muted-foreground: var(--neutral-700);
+  --ring: #0065b3;
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --accent: #d2ebfe;
+  --accent-foreground: var(--foreground);
+  /* Terracota/400 from docs/figma/primitive-colors.tokens.json. */
+  --form-error-border: #bb462f;
+  --form-error-foreground: #bb462f;
+  color-scheme: light;
+  font-family: var(--font-form-candidate), sans-serif;
+  color: var(--foreground);
+}
+.panel[data-host="Sand/200"]:not([data-error-color="Terracota/400"]),
+.panel[data-error-color="Terracota/500"] { --form-error-border: #833121; }
+.panel[data-model="candidate"]:is([data-host="Sand/100"], [data-host="Sand/200"]) {
+  --form-error-foreground: #66261a;
+}
+.control {
+  color: var(--foreground);
+  border-color: var(--input);
+  background: var(--background);
+  max-inline-size: 100%;
+  box-shadow: none;
+  transition: none;
+}
+.control::placeholder, .control[data-placeholder], .control svg { color: var(--muted-foreground); opacity: 1; }
+.control:global([data-slot="input"]) {
+  block-size: auto;
+  min-block-size: 2.25rem;
+}
+.control:global([data-slot="select-trigger"]) {
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 2.25rem;
+  padding-block: .4375rem;
+  white-space: normal;
+  text-align: start;
+}
+.control :global([data-slot="select-value"]) {
+  display: block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.control:global([data-slot="textarea"]) { min-block-size: max(4rem, calc(2lh + 1.5rem + 2px)); }
+.panel[data-sizing="Resize vertical"] textarea.control {
+  field-sizing: fixed;
+  resize: vertical;
+  overflow: auto;
+}
+.panel[data-hover="A · Mínimo"] { --form-hover-border: var(--input); }
+.panel[data-hover="B · Contorno"] { --form-hover-border: #61411f; }
+.panel[data-hover="C · Superficie"] { --form-hover-border: var(--input); }
+@media (hover: hover) {
+  .control:enabled:hover { border-color: var(--form-hover-border, var(--ring)); }
+  .panel[data-hover="C · Superficie"] .control:enabled:hover:not([readonly], [aria-invalid="true"]) {
+    background: var(--muted);
+  }
+}
+[data-simulation="Hover"] .control:enabled { border-color: var(--form-hover-border, var(--ring)); }
+[data-simulation="Hover"] .panel[data-hover="C · Superficie"] .control:enabled:not([readonly], [aria-invalid="true"]) {
+  background: var(--muted);
+}
+.panel:not([data-readonly="A · Original"]) .control:enabled[readonly] { background: var(--muted); }
+.control:enabled:is(:active, :focus-visible, :where(input, textarea):focus),
+[data-simulation="Active"] .control:enabled,
+[data-simulation="Focus"] .control:enabled:where(input, textarea),
+[data-simulation="Focus-visible"] .control:enabled {
+  border-color: var(--ring);
+  --form-outline-color: var(--ring);
+  --form-outline-style: solid;
+}
+.control:enabled[aria-invalid="true"] {
+  border-color: var(--form-error-border);
+  --form-outline-color: var(--form-error-border);
+  --form-outline-style: solid;
+}
+.control:enabled[aria-invalid="true"]:focus-visible,
+[data-simulation="Focus-visible"] .control:enabled[aria-invalid="true"] {
+  --form-outline-color: var(--ring);
+}
+.control:enabled {
+  outline: 2px var(--form-outline-style, none) var(--form-outline-color, currentColor);
+  outline-offset: 2px;
+}
+.control:disabled {
+  opacity: 1;
+  background: transparent;
+  border: 1px dashed var(--disabled-border);
+}
+.control:disabled, .control:disabled::placeholder, .control:disabled svg {
+  color: var(--disabled-foreground);
+  -webkit-text-fill-color: var(--disabled-foreground);
+}
+/* Static Maia focus reproduces the installed focus utility classes. */
+[data-simulation="Focus-visible"] .panel[data-model="maia"] [data-form-control]:enabled {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+[data-simulation="Focus-visible"] .panel[data-model="maia"] [aria-invalid="true"]:enabled {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent);
+}
+/* Radix portals to body. The CSS module, token class and font travel with Content. */
+.menu {
+  border: 1px solid var(--input);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  min-inline-size: min(var(--radix-select-trigger-width), var(--radix-select-content-available-width));
+  max-inline-size: var(--radix-select-content-available-width);
+}
+.menu :global([data-slot="select-viewport"]) { height: auto; min-inline-size: 0; }
+.item {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+  background: transparent;
+  outline: none;
+}
+.item:not([data-disabled])[data-highlighted] { background: var(--interaction-hover); }
+.item:not([data-disabled]):is(:active, [data-preview-active]) { background: var(--interaction-active); }
+.item:not([data-disabled]):is(:focus-visible, [data-preview-focus]) {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.item svg { color: var(--selection); }
+.item[data-disabled], .item[data-disabled] svg { opacity: 1; color: var(--disabled-foreground); }
+.itemPreview {
+  position: relative;
+  padding: .5rem 2rem .5rem .75rem;
+  border-radius: var(--radius-xl);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+.itemPreview svg {
+  position: absolute;
+  inset-inline-end: .5rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.itemMatrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+.itemSurface { background: var(--popover); }
+.itemMatrix .itemSurface { padding: .25rem; border-radius: var(--radius-xl); }
+@media (prefers-reduced-motion: reduce) {
+  .menu { animation: none; }
+}
+@media (forced-colors: active) {
+  .panel[data-model="candidate"] {
+    --input: ButtonText;
+    --ring: Highlight;
+    --form-error-border: CanvasText;
+    --form-error-foreground: CanvasText;
+    --disabled-border: GrayText;
+  }
+  .control:disabled { border-color: GrayText; }
+  .control:disabled, .control:disabled::placeholder, .control:disabled svg { color: GrayText; -webkit-text-fill-color: GrayText; }
+  .item {
+    forced-color-adjust: none;
+    --foreground: CanvasText;
+    --interaction-hover: Highlight;
+    --interaction-active: Highlight;
+    --selection: LinkText;
+    --ring: CanvasText;
+    --disabled-foreground: GrayText;
+  }
+  .item:not([data-disabled]):is([data-highlighted], :active, [data-preview-active]) {
+    --foreground: HighlightText;
+    --selection: HighlightText;
+    --ring: HighlightText;
+  }
+}

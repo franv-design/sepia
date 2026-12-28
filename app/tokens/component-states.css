@@ -1,0 +1,294 @@
+@layer components {
+  :where(
+    .adaptive-button,
+    [data-adaptive="checkbox"],
+    [data-adaptive="radio-group-item"],
+    [data-adaptive="switch"],
+    [data-adaptive="select-trigger"],
+    [data-adaptive="select-item"]
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+
+  :where(.adaptive-button, [data-slot="badge"], [data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"], [data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .adaptive-button, .adaptive-badge {
+    position: relative;
+    background: transparent;
+    border: 1px solid transparent;
+    /* Equal and opposite padding changes preserve the hit box. */
+    --_button-padding: max(1px, calc((var(--_button-height, 2.25rem) - var(--_button-line-height, 1.25rem) - 2px) / 2));
+    --_button-shift: 0px;
+    --_button-edge: 0px;
+    --_button-inline-padding: calc(var(--spacing) * 3);
+    --_button-inline-icon-padding: calc(var(--spacing) * 2.5);
+    padding-block: calc(var(--_button-padding) + var(--_button-edge) + var(--_button-shift)) calc(var(--_button-padding) + var(--_button-edge) - var(--_button-shift));
+    padding-inline: calc(var(--_button-inline-padding) + var(--_button-edge));
+    --_button-interaction: var(--primary-interaction);
+    --_button-inset: var(--primary-active-inset);
+  }
+  .adaptive-badge { --_button-height: 1.25rem; --_button-line-height: 1rem; }
+  .adaptive-button[data-size$="xs"] { --_button-height: 1.5rem; --_button-line-height: 1rem; }
+  .adaptive-button[data-size$="sm"] { --_button-height: 2rem; }
+  .adaptive-button[data-size$="lg"] { --_button-height: 2.5rem; }
+  .adaptive-button[data-size="xs"] { --_button-inline-padding: calc(var(--spacing) * 2.5); }
+  .adaptive-button:is([data-size="xs"], [data-size="sm"]) { --_button-inline-icon-padding: calc(var(--spacing) * 2); }
+  .adaptive-button[data-size="lg"] {
+    --_button-inline-padding: calc(var(--spacing) * 4);
+    --_button-inline-icon-padding: calc(var(--spacing) * 3);
+  }
+  .adaptive-button[data-size^="icon"] {
+    --_button-padding: 1px;
+    --_button-inline-padding: 0px;
+  }
+  .adaptive-button:where(:not([data-size^="icon"])):has([data-icon="inline-end"]) {
+    padding-right: calc(var(--_button-inline-icon-padding) + var(--_button-edge));
+  }
+  .adaptive-button:where(:not([data-size^="icon"])):has([data-icon="inline-start"]) {
+    padding-left: calc(var(--_button-inline-icon-padding) + var(--_button-edge));
+  }
+  .adaptive-button-default {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .adaptive-button-secondary {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    --_button-interaction: var(--secondary-interaction);
+    --_button-inset: var(--secondary-active-inset);
+  }
+  .adaptive-button-destructive {
+    background: var(--destructive-surface);
+    color: var(--destructive-foreground);
+    --_button-interaction: var(--destructive-interaction);
+    --_button-inset: var(--destructive-active-inset);
+  }
+  .adaptive-button-outline {
+    color: var(--neutral-action-foreground);
+    border-color: var(--outline-action-border);
+    --_button-interaction: var(--outline-action-interaction);
+    --_button-inset: var(--outline-action-border);
+  }
+  .adaptive-button-ghost {
+    color: var(--neutral-action-foreground);
+    --_button-interaction: var(--ghost-interaction);
+    --_button-inset: var(--ghost-active-inset);
+  }
+  .adaptive-button-link {
+    color: var(--link-foreground);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .adaptive-button:not(:disabled, [aria-disabled="true"])[aria-expanded="true"]:is(.adaptive-button-outline, .adaptive-button-ghost) {
+    background: var(--_button-interaction);
+  }
+  @media (hover: hover) {
+    :is(.adaptive-button, a.adaptive-badge):not(:disabled, [aria-disabled="true"], .adaptive-button-link):hover {
+      background: var(--_button-interaction);
+      &.adaptive-button-default { color: var(--_button-pressed-ink, var(--primary-interaction-ink)); }
+      &.adaptive-button-secondary { color: var(--_button-pressed-ink, var(--secondary-interaction-ink)); }
+      &.adaptive-button-destructive { color: var(--_button-pressed-ink, var(--destructive-interaction-ink)); }
+    }
+    .adaptive-button-link:not(:disabled, [aria-disabled="true"]):hover { color: var(--link-interaction); }
+  }
+  .adaptive-button:not(:disabled, [aria-disabled="true"], .adaptive-button-link):is(:active, [data-touch-active]) {
+    background: var(--_button-interaction);
+    box-shadow: inset 0 var(--button-active-inset-offset) var(--_button-inset);
+    @media (prefers-reduced-motion: no-preference) {
+      --_button-shift: var(--_button-press-shift, var(--button-active-content-shift));
+    }
+    &.adaptive-button-default { color: var(--_button-pressed-ink, var(--primary-interaction-ink)); }
+    &.adaptive-button-secondary { color: var(--_button-pressed-ink, var(--secondary-interaction-ink)); }
+    &.adaptive-button-destructive { color: var(--_button-pressed-ink, var(--destructive-interaction-ink)); }
+  }
+  @media (forced-colors: none) {
+    :is(.adaptive-button, .adaptive-badge):not(:disabled, [aria-disabled="true"], .adaptive-button-link, .adaptive-button-outline, [aria-invalid="true"]) {
+      /* Reserve the transparent edge in padding so the shadow reaches the fill's perimeter. */
+      --_button-edge: 1px;
+      border-width: 0;
+    }
+  }
+  .adaptive-button[aria-invalid="true"]:not(:disabled, [aria-disabled="true"]) { border-color: var(--validation-border); }
+  .adaptive-button-link:not(:disabled, [aria-disabled="true"]):active {
+    color: var(--link-interaction);
+    text-decoration-thickness: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .adaptive-button-link[data-size^="icon"]:not(:disabled, [aria-disabled="true"]):active {
+      --_button-shift: var(--_button-press-shift, 1px);
+    }
+  }
+
+  :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]) {
+    background: var(--card);
+    border: calc(1px + var(--_control-border-reinforcement, 0px)) solid var(--input);
+    color: var(--selection-foreground);
+    touch-action: manipulation;
+  }
+  :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):enabled::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+  [data-adaptive="switch"]:where([data-state="unchecked"]):not(:disabled) {
+    background: var(--switch-track-off);
+    border-color: var(--switch-track-off);
+  }
+  :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):is([data-state="checked"], [data-state="indeterminate"]) {
+    background: var(--selection);
+    border-color: var(--selection);
+  }
+  :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"])[aria-invalid="true"] {
+    border-color: var(--validation-border);
+  }
+  [data-adaptive="checkbox"][data-state="checked"] [data-mark="mixed"],
+  [data-adaptive="checkbox"][data-state="indeterminate"] [data-mark="check"] { display: none; }
+  @media (hover: hover) {
+    :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):enabled:hover {
+      box-shadow: 0 0 0 var(--selection-layer-extent) var(--selection-hover);
+    }
+  }
+  :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):enabled:active {
+    box-shadow: 0 0 0 var(--selection-layer-extent) var(--selection-active);
+  }
+  [data-adaptive="switch-thumb"] {
+    position: relative;
+    inset-inline-start: 0;
+    background: var(--switch-thumb);
+    transition: inset-inline-start .15s ease;
+  }
+  [data-adaptive="switch-thumb"][data-state="checked"] {
+    background: var(--selection-foreground);
+    /* Balanced tracks reserve 2 px at each end and fit two thumb diameters. */
+    inset-inline-start: 50%;
+  }
+  [data-adaptive="switch-thumb"][data-disabled][data-state] { background: var(--disabled-foreground); }
+
+  :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"]) {
+    background: var(--control-background);
+    color: var(--foreground);
+    border: calc(1px + var(--_control-border-reinforcement, 0px)) solid var(--input);
+  }
+
+  :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"]) {
+    padding-inline: calc(.75rem - var(--_control-border-reinforcement, 0px));
+    padding-block: calc(var(--_control-padding-block) - var(--_control-border-reinforcement, 0px));
+  }
+  [data-adaptive="input"] { --_control-padding-block: .25rem; }
+  [data-adaptive="select-trigger"] { --_control-padding-block: .4375rem; }
+  [data-adaptive="textarea"] {
+    --_control-padding-block: .75rem;
+    min-block-size: max(4rem, calc(2lh + 1.5rem + 2px));
+  }
+  :is([data-adaptive="input"], [data-adaptive="textarea"])[readonly] { background: var(--muted); }
+  :is([data-adaptive="input"], [data-adaptive="textarea"])::placeholder,
+  [data-adaptive="select-trigger"][data-placeholder] { color: var(--muted-foreground); opacity: 1; }
+  @media (hover: hover) {
+    :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"]):enabled:hover { border-color: var(--control-hover-border); }
+  }
+  :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"]):enabled:is(:active, :focus-visible),
+  :is([data-adaptive="input"], [data-adaptive="textarea"]):enabled:focus {
+    border-color: var(--ring);
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+  :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"]):enabled[aria-invalid="true"] {
+    border-color: var(--validation-border);
+    outline: 2px solid var(--validation-border);
+    outline-offset: 2px;
+  }
+  :is([data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"]):enabled[aria-invalid="true"]:focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  [data-adaptive="select-value"], [data-adaptive="select-item"] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  [data-adaptive="select-content"] {
+    border: 1px solid var(--overlay-border);
+    max-inline-size: var(--radix-select-content-available-width, calc(100vw - 1rem));
+  }
+  [data-adaptive="select-content"][data-align-trigger="false"] {
+    min-inline-size: min(var(--radix-select-trigger-width), var(--radix-select-content-available-width));
+  }
+  [data-adaptive="select-item"]:not([data-disabled])[data-highlighted] { background: var(--list-highlighted); }
+  [data-adaptive="select-item"]:not([data-disabled]):active { background: var(--list-active); }
+  [data-adaptive="select-item"]:focus-visible { outline: var(--focus-width) solid var(--ring); outline-offset: calc(-1 * var(--focus-width)); }
+  [data-adaptive="select-item"] [data-slot="selection-check"] { color: var(--selection); }
+
+  :is(.adaptive-button, [data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"], [data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):is(:disabled, [aria-disabled="true"]),
+  [data-adaptive="select-item"][data-disabled] {
+    background: transparent;
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+  }
+  :is(.adaptive-button, [data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"], [data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):is(:disabled, [aria-disabled="true"]) {
+    border: 1px dashed var(--disabled-border);
+  }
+  .adaptive-button-link:is(:disabled, [aria-disabled="true"]) { border-color: transparent; text-decoration: none; }
+  :is([data-adaptive="input"], [data-adaptive="textarea"]):disabled,
+  :is([data-adaptive="input"], [data-adaptive="textarea"]):disabled::placeholder,
+  [data-adaptive="select-trigger"]:disabled svg,
+  [data-adaptive="select-item"][data-disabled] [data-slot="selection-check"] {
+    color: var(--disabled-foreground);
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-adaptive="field-error"] { color: var(--validation-message); }
+
+  /* The composition opts in when it can reserve space between targets. */
+  [data-button-targets="expanded"] .adaptive-button:is([data-size="xs"], [data-size="icon-xs"], [data-size="icon-sm"]):not(:disabled, [aria-disabled="true"])::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+
+
+  @media (forced-colors: active) {
+    :where(.adaptive-button, [data-slot="badge"], [data-adaptive="input"], [data-adaptive="textarea"], [data-adaptive="select-trigger"], [data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"], [data-adaptive="select-item"]) {
+      --ring: Highlight;
+      --disabled-foreground: GrayText;
+      --disabled-border: GrayText;
+      --validation-border: CanvasText;
+    }
+    .adaptive-button:not(.adaptive-button-link, :disabled, [aria-disabled="true"]) { border-color: ButtonText; }
+    .adaptive-button:not([data-variant="link"], :disabled, [aria-disabled="true"]):active { border-style: double; }
+    .adaptive-button-link:not(:disabled, [aria-disabled="true"]) { color: LinkText; }
+    .adaptive-button-link[data-size^="icon"]:not(:disabled, [aria-disabled="true"], :focus-visible):active {
+      outline: 2px solid Highlight;
+    }
+    :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]) {
+      forced-color-adjust: none;
+      --card: Canvas;
+      --input: ButtonText;
+      --selection: Canvas;
+      --selection-foreground: ButtonText;
+      --switch-track-off: ButtonText;
+      --switch-thumb: Canvas;
+      box-shadow: none !important;
+    }
+    :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"]):is([data-state="checked"], [data-state="indeterminate"]):enabled:not([aria-invalid="true"]) { border-color: ButtonText; }
+    :is([data-adaptive="checkbox"], [data-adaptive="radio-group-item"], [data-adaptive="switch"])[aria-invalid="true"]:enabled {
+      border-style: dotted;
+    }
+    [data-adaptive="select-item"] {
+      forced-color-adjust: none;
+      color: CanvasText;
+      background: Canvas;
+      --selection: LinkText;
+    }
+    [data-adaptive="select-item"]:not([data-disabled]):is([data-highlighted], :active) {
+      --list-highlighted: Highlight;
+      --list-active: Highlight;
+      --selection: HighlightText;
+      --ring: HighlightText;
+      color: HighlightText;
+    }
+    [data-adaptive="select-item"][data-disabled] { background: Canvas; }
+  }
+}

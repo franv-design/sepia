@@ -1,0 +1,40 @@
+name: Report an issue or accessibility barrier
+description: Help reproduce a problem in Sepia.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Sepia. English or Spanish is welcome.
+        Issues are public. Do not include personal or sensitive information,
+        credentials, private messages, or identifying screenshots.
+        If you prefer a private conversation, use the professional contact
+        channel via [LinkedIn](https://www.linkedin.com/in/franciscojaviervalero).
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to do?
+      description: Include the page, component or interaction.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the steps you took, including how you interacted with the interface.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+      description: What happened, what did you expect, and could you continue or recover?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (optional)
+      description: Version or URL, active preferences, device, browser, zoom or assistive technology (only if you choose to share).
+      placeholder: "e.g. Standard Dark, keyboard, Chrome on desktop"
+    validations:
+      required: false

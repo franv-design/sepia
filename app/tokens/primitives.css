@@ -1,0 +1,78 @@
+:root {
+  --primitive-white: #FFFFFF;
+  --primitive-black: #000000;
+
+  /* Unchanged shadcn compatibility samples. */
+  --primitive-legacy-gray-870: oklch(0.87 0 0);
+  --primitive-legacy-gray-556: oklch(0.556 0 0);
+  --primitive-legacy-gray-439: oklch(0.439 0 0);
+  --primitive-legacy-gray-371: oklch(0.371 0 0);
+  --primitive-legacy-gray-269: oklch(0.269 0 0);
+  --primitive-legacy-gray-985: oklch(0.985 0 0);
+  --primitive-legacy-gray-145: oklch(0.145 0 0);
+  --primitive-legacy-gray-205: oklch(0.205 0 0);
+  --primitive-legacy-gray-970: oklch(0.97 0 0);
+  --primitive-legacy-gray-922: oklch(0.922 0 0);
+  --primitive-legacy-gray-708: oklch(0.708 0 0);
+  --primitive-legacy-blue: oklch(0.488 0.243 264.376);
+
+  /* Neutral */
+  --primitive-neutral-50: #FBFAF9;
+  --primitive-neutral-100: #F5F2F0;
+  --primitive-neutral-200: #E7E1DA;
+  --primitive-neutral-300: #D8CFC5;
+  --primitive-neutral-400: #CABDAF;
+  --primitive-neutral-500: #AD9A85;
+  --primitive-neutral-600: #8D765E;
+  --primitive-neutral-700: #625241;
+  --primitive-neutral-800: #372E25;
+  --primitive-neutral-900: #0C0A08;
+
+  /* Sand */
+  --primitive-sand-50: #F9F2EC;
+  --primitive-sand-100: #F0E1D0;
+  --primitive-sand-200: #DFBE9A;
+  --primitive-sand-300: #CE9B64;
+  --primitive-sand-400: #B27738;
+  --primitive-sand-500: #7C5327;
+  --primitive-sand-600: #61411F;
+  --primitive-sand-700: #462F16;
+  --primitive-sand-800: #2B1C0D;
+  --primitive-sand-900: #100A05;
+
+  /* Sea */
+  --primitive-sea-50: #F5FBFF;
+  --primitive-sea-100: #D2EBFE;
+  --primitive-sea-200: #90CBF9;
+  --primitive-sea-300: #4FABF3;
+  --primitive-sea-400: #138BE7;
+  --primitive-sea-500: #0065B3;
+  --primitive-sea-600: #00518F;
+  --primitive-sea-700: #003C6B;
+  --primitive-sea-800: #002847;
+  --primitive-sea-900: #001424;
+
+  /* Terracota */
+  --primitive-terracota-50: #FAEDEB;
+  --primitive-terracota-100: #F3D4CE;
+  --primitive-terracota-200: #E4A295;
+  --primitive-terracota-300: #D6705C;
+  --primitive-terracota-400: #BB462F;
+  --primitive-terracota-500: #833121;
+  --primitive-terracota-600: #66261A;
+  --primitive-terracota-700: #491B12;
+  --primitive-terracota-800: #2D110B;
+  --primitive-terracota-900: #100604;
+
+  /* Lime */
+  --primitive-lime-50: #F2FDE7;
+  --primitive-lime-100: #E0FAC6;
+  --primitive-lime-200: #BDF288;
+  --primitive-lime-300: #99EB47;
+  --primitive-lime-400: #75D317;
+  --primitive-lime-500: #52980C;
+  --primitive-lime-600: #40760A;
+  --primitive-lime-700: #2E5507;
+  --primitive-lime-800: #1C3404;
+  --primitive-lime-900: #0A1302;
+}

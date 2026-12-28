@@ -1,0 +1,64 @@
+.directions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.direction {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+
+/* Historical Light specimens: the dimensions and colours are local to the figure. */
+.specimen {
+  --_focus: #003c6b;
+  --_focus-width: 3px;
+  --_border-width: 2px;
+  --_field-background: #fbfaf9;
+  --_field-ink: #0c0a08;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 10.5rem;
+  max-inline-size: 100%;
+  padding: 8px;
+  background: #fff;
+  forced-color-adjust: none;
+}
+
+.specimen[data-direction="HC-A"] {
+  --_focus-width: 2px;
+  --_border-width: 1px;
+}
+
+.specimen[data-direction="HC-C"] {
+  --_focus: #000;
+  --_field-background: #fff;
+  --_field-ink: #000;
+}
+
+.field {
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.75rem;
+  background: var(--_field-background);
+  color: var(--_field-ink);
+  border: var(--_border-width) solid #66261a;
+  outline: var(--_focus-width) solid var(--_focus);
+  outline-offset: 3px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
