@@ -6,10 +6,9 @@ import { useLanguage } from "@/app/language"
 
 import { useButtonTouchFeedback } from "@/components/adaptive/button-touch-feedback"
 import Link from "next/link"
-import { useContext, useState, type ReactNode } from "react"
+import { useContext, useState } from "react"
 import { Input as MaiaInput } from "../lab/historical/input"
 import {
-  ArrowUp,
   CopyIcon,
   MessageSquareIcon,
   CheckIcon,
@@ -23,13 +22,12 @@ import {
   standardPreset,
   lowCognitiveLoadPreset,
   useAdaptiveBinding,
-  type EffectivePreferences,
 } from "@/components/adaptive/preferences"
 import { Button } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Switch } from "@/components/ui/switch"
+import { Sample } from "./sample"
 
 import { useChatLanguage } from "../demo/chat/chat-language"
 import { initialConversations } from "../demo/chat/conversation-data"
@@ -42,225 +40,6 @@ import chat from "../demo/chat/chat.module.css"
 const action = "flex flex-wrap items-center gap-4"
 const title = "edition-section font-semibold"
 const link = "underline underline-offset-4 hover:decoration-2"
-
-function Scope({
-  value,
-  children,
-}: {
-  value: EffectivePreferences
-  children: ReactNode
-}) {
-  return (
-    <PreferenceContext.Provider value={value}>
-      <div
-        data-standard-light=""
-        data-contrast={value.contrast}
-        data-legibility={value.legibility}
-        data-motion={value.motion}
-        className="min-w-0 bg-background text-foreground"
-      >
-        {children}
-      </div>
-    </PreferenceContext.Provider>
-  )
-}
-
-function Options({
-  prefix,
-  high,
-  clarity,
-  onHigh,
-  onClarity,
-}: {
-  prefix: string
-  high: boolean
-  clarity: boolean
-  onHigh: (value: boolean) => void
-  onClarity: (value: boolean) => void
-}) {
-  const { t } = useLanguage()
-  return (
-    <>
-      <Field
-        description={t(
-          "Compara el refuerzo del contraste y de los límites funcionales.",
-          "Compare the stronger contrast and functional boundaries."
-        )}
-        horizontal
-        id={prefix + "-contrast"}
-        label={t("High Contrast Light primero", "High Contrast Light first")}
-      >
-        {(props) => (
-          <Switch {...props} checked={high} onCheckedChange={onHigh} />
-        )}
-      </Field>
-      <Field
-        description={t(
-          "Adapta el espaciado de lectura, la estructura de la información y las etiquetas de las acciones.",
-          "Adjusts reading spacing, information structure and action labels."
-        )}
-        horizontal
-        id={prefix + "-clarity"}
-        label="Structured Clarity"
-      >
-        {(props) => (
-          <Switch {...props} checked={clarity} onCheckedChange={onClarity} />
-        )}
-      </Field>
-    </>
-  )
-}
-
-function Sample({ motion }: { motion: EffectivePreferences["motion"] }) {
-  const { t } = useLanguage()
-  const [high, setHigh] = useState(false)
-  const [clarity, setClarity] = useState(false)
-  const [result, setResult] = useState<{ name: string; updates: boolean }>()
-  const [name, setName] = useState("")
-  const [updates, setUpdates] = useState(false)
-  const preferences = (contrast: EffectivePreferences["contrast"]) =>
-    resolvePreferences(
-      { contrast, motion },
-      clarity ? lowCognitiveLoadPreset : standardPreset,
-      { reducedMotion: false }
-    )
-
-  return (
-    <section className={hero.sample} id="sample" tabIndex={-1}>
-      <div className="grid gap-5">
-        <h2 className={title}>
-          {t("Adáptala a tus necesidades", "Make it work for you")}
-        </h2>
-        <p className="lcl-reading text-xl">
-          {t(
-            "Cambia la apariencia y la presentación de la información sin perder lo que estás haciendo.",
-            "Change how the interface looks and presents information, without losing what you are doing."
-          )}
-        </p>
-        <h3 className="text-2xl font-semibold">
-          {t("Pruébalo tú mismo", "Try it yourself")}
-        </h3>
-        <p>
-          {t(
-            "Escribe un nombre, selecciona tus preferencias y explora cómo se adapta la interfaz.",
-            "Enter a name, select your preferences and explore how the interface adapts."
-          )}
-        </p>
-        <fieldset className="grid min-w-0 gap-4">
-          <legend className="mb-3 text-sm">
-            {t(
-              "Estos ajustes solo afectan a este ejemplo.",
-              "These settings only affect this example."
-            )}{" "}
-            {t(
-              "Los dos formularios comparten los datos.",
-              "Both forms share the same data."
-            )}
-          </legend>
-          <Options
-            prefix="sample"
-            high={high}
-            clarity={clarity}
-            onHigh={setHigh}
-            onClarity={setClarity}
-          />
-        </fieldset>
-      </div>
-      <div className={hero.comparison}>
-        {[high, !high].map((isHigh, index) => {
-          const value = preferences(isHigh ? "high" : "standard")
-          const explicit = value.presentation === "explicit"
-          const mode = isHigh ? "High Contrast Light" : "Standard Light"
-          const prefix = index ? "paired-" : ""
-          return (
-            <Scope key={prefix} value={value}>
-              <form
-                aria-label={mode}
-                className={hero.form}
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  setResult({ name, updates })
-                }}
-              >
-                <h3 className="text-xl font-semibold">
-                  <span className="mb-4 block text-sm text-primary">
-                    {mode}
-                  </span>
-                  {t("Preferencias de contacto", "Contact preferences")}
-                </h3>
-                <p
-                  className={
-                    value.legibility === "enhanced" ? "lcl-reading" : ""
-                  }
-                >
-                  {t(
-                    "Los datos no se envían ni se guardan de forma permanente.",
-                    "Your data is never sent or stored permanently."
-                  )}
-                </p>
-                <Field
-                  id={prefix + "name"}
-                  label={t("Nombre (obligatorio)", "Name (required)")}
-                >
-                  {(props) => (
-                    <Input
-                      {...props}
-                      name="name"
-                      value={name}
-                      onChange={(event) => setName(event.target.value)}
-                      required
-                      pattern=".*\S.*"
-                      autoComplete="off"
-                    />
-                  )}
-                </Field>
-                <Field
-                  horizontal
-                  id={prefix + "updates"}
-                  label={t("Recibir novedades", "Receive updates")}
-                >
-                  <Checkbox
-                    id={prefix + "updates"}
-                    name="updates"
-                    checked={updates}
-                    onCheckedChange={(v) => setUpdates(v === true)}
-                  />
-                </Field>
-                <div className={action}>
-                  <Button type="submit">{t("Vista previa", "Preview")}</Button>
-                  <Button
-                    asChild
-                    variant="ghost"
-                    size={explicit ? "default" : "icon"}
-                  >
-                    <a
-                      href="#top"
-                      aria-label={t("Volver arriba", "Back to top")}
-                    >
-                      <ArrowUp aria-hidden />
-                      {explicit && t("Volver arriba", "Back to top")}
-                    </a>
-                  </Button>
-                </div>
-                <output
-                  aria-live={index ? "off" : "polite"}
-                  className="min-w-0 empty:hidden"
-                >
-                  {result &&
-                    result.name +
-                      t(" · Novedades ", " · Updates ") +
-                      (result.updates
-                        ? t("activadas", "on")
-                        : t("desactivadas", "off"))}
-                </output>
-              </form>
-            </Scope>
-          )
-        })}
-      </div>
-    </section>
-  )
-}
 
 const subtitle = "text-2xl font-semibold text-balance"
 const section = "grid gap-12 border-t py-16 md:py-24 lg:py-28"
@@ -760,7 +539,6 @@ export function Landing() {
     return () => window.removeEventListener("hashchange", migrate)
   }, [router])
   const { t } = useLanguage()
-  const value = useContext(PreferenceContext)!
   return (
     <div
       {...useAdaptiveBinding()}
@@ -809,7 +587,7 @@ export function Landing() {
           </div>
           <PatternPicker />
         </section>
-        <Sample motion={value.motion} />
+        <Sample />
         <Interaction />
         <Product />
         <Research />

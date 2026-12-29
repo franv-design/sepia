@@ -34,7 +34,7 @@ Contraste sigue primero para conservar el foco de apertura. Los grupos de opcion
 
 El titular y los SVG comparten el primer plano en dos áreas contiguas. La imagen llega al borde y el selector se sitúa debajo. El fondo de lectura permanece despejado al cambiar de patrón. En colores forzados, la geometría del SVG funciona como máscara de CanvasText. El cierre usa Uniform a menor intensidad y se omite su decoración en colores forzados.
 
-El ejemplo de contacto conserva dos ámbitos claros locales incluso con el sitio en oscuro. Ambos formularios comparten nombre, selección y resultado. El interruptor de contraste decide qué configuración se presenta primero. Structured Clarity se aplica a las dos. Solo un resultado anuncia los cambios en vivo para evitar repeticiones.
+**H03 · Adáptala a tus necesidades.** La comparación de dos formularios claros da paso a un taller ficticio. Una barra de ajustes precede al cartel tipográfico y a la agenda, unidos sobre una superficie Sand. La hora del cartel sigue la sesión elegida. En móvil el cartel precede a la agenda. El cambio de esquema actualiza fondo y tinta a la vez. Structured Clarity muestra los títulos de grupo y el texto de la acción de restablecer, y ajusta la lectura y la separación. [Comportamiento local](PUBLIC_EXPERIENCE.md#home--21-de-diciembre).
 
 Los principios reúnen estados, legibilidad de valores deshabilitados y la bifurcación de una primitiva en dos roles. Trasladar este último ejemplo desde Investigación permite conservar el contenido y destacar dos evidencias en el avance de esa página, la comparación de diseños de contraste y el registro de NVDA.
 

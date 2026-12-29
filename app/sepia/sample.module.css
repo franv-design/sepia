@@ -1,0 +1,83 @@
+.sample {
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+.intro {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem 4vw;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+.intro p { max-width: 46ch; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1.25rem, 3vw, 3rem);
+  border-top: 1px solid var(--border);
+  padding-block: 1.25rem;
+}
+.controls p { margin-inline-end: auto; }
+.controls label, .agenda label { font-size: 1rem; }
+.stage {
+  background: var(--secondary);
+  padding: clamp(2.5rem, 5vw, 5rem) 6%;
+}
+.workshop {
+  display: grid;
+  max-width: 60rem;
+  margin-inline: auto;
+  background: var(--background);
+  color: var(--foreground);
+  border-radius: var(--radius-xl);
+}
+.poster, .agenda {
+  display: grid;
+  min-width: 0;
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+.poster {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem;
+}
+.type {
+  align-self: center;
+  font-size: clamp(6rem, 14vw, 13rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: .96;
+  border-block: 1px solid;
+}
+.agenda {
+  align-content: center;
+  gap: 1.25rem;
+}
+.legend {
+  margin-bottom: .75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.stage[data-legibility="enhanced"] .agenda { gap: 1.75rem; }
+/* Change ink and surface together when reversing the scheme. */
+.workshop [data-adaptive] { transition-property: none; }
+@media (min-width: 52rem) {
+  .intro { grid-template-columns: 1fr 1fr; }
+  .workshop { grid-template-columns: 45% 55%; }
+  .poster { border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
+}
+@media (max-width: 51.999rem) {
+  .controls p { width: 100%; }
+  .stage { padding: 1.25rem; }
+  .poster { gap: 1rem; }
+  .workshop { max-width: 32rem; }
+}
+@media (max-width: 32rem) {
+  .controls { display: grid; gap: .5rem; }
+  .stage { padding: .75rem; }
+  .poster, .agenda { padding: 1.125rem; }
+}
+@media (forced-colors: active) {
+  .workshop, .poster { outline: 1px solid CanvasText; }
+}

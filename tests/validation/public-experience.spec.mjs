@@ -13,9 +13,9 @@ test("Home keeps local examples independent across global preferences", async ({
   const reading = excerpt.locator("h4").locator("../..")
   const initial = await reading.innerText()
   const gap = await reading.evaluate((el) => getComputedStyle(el).gap)
-  await page.locator("#name").fill("Ada")
-  await page.locator("#updates").press("Space")
-  await form.getByRole("button", { name: "Preview" }).press("Enter")
+  await page.locator("#sample-name").fill("Ada")
+  await page.locator("#sample-reminder").press("Space")
+  await form.getByRole("button", { name: "Add to schedule" }).press("Enter")
   await page.locator("#sample-contrast").press("Space")
   await page.locator("#sample-clarity").press("Space")
   await expect(excerpt).toHaveAttribute("data-structured", "false")
@@ -37,9 +37,9 @@ test("Home keeps local examples independent across global preferences", async ({
         await page.keyboard.press("Escape")
         await expect(form).toHaveCSS("color-scheme", "light")
         await expect(excerpt).toHaveCSS("color-scheme", dark ? "dark" : "light")
-        await expect(form.locator("output")).toContainText("Ada · Updates on")
-        await expect(page.locator("#updates")).toBeChecked()
-        await expect(page.locator("#name")).toHaveValue("Ada")
+        await expect(form.locator("output")).toHaveText(/Ada .* 10:00 .* Reminder off/)
+        await expect(page.locator("#sample-reminder")).not.toBeChecked()
+        await expect(page.locator("#sample-name")).toHaveValue("Ada")
         for (const mode of ["Structured Clarity", "Standard"]) {
           await page
             .getByRole("main")
@@ -59,28 +59,41 @@ test("Home keeps local examples independent across global preferences", async ({
   await expect(page.locator("#research-accessibility-validation")).toBeFocused()
 })
 
-test("Contact preferences sync in both directions across contrast changes", async ({
-  page,
-}) => {
+test("Workshop keeps the same task and focus across all local settings", async ({ page }) => {
   await page.goto("/")
   await page.waitForLoadState("networkidle")
-  const standard = page.getByRole("form", { name: "Standard Light" })
-  const high = page.getByRole("form", { name: "High Contrast Light" })
-  await standard.getByRole("textbox").fill("Ada")
-  await expect(high.getByRole("textbox")).toHaveValue("Ada")
-  await high.getByRole("checkbox").press("Space")
-  await expect(standard.getByRole("checkbox")).toBeChecked()
-  await page.locator("#sample-contrast").press("Space")
-  await expect(page.locator("#sample form").first()).toHaveAccessibleName(
-    "High Contrast Light"
-  )
-  await high.getByRole("textbox").fill("Fran")
-  await expect(standard.getByRole("textbox")).toHaveValue("Fran")
-  await high.getByRole("button", { name: "Preview" }).click()
-  await expect(page.locator("#sample output")).toHaveText([
-    "Fran · Updates on",
-    "Fran · Updates on",
-  ])
+  const form = page.locator("#sample form")
+  await expect(form).toHaveAccessibleName("Accessible typography")
+  const input = form.getByRole("textbox")
+  await input.fill("Design")
+  await input.press("Tab")
+  await page.keyboard.down("ArrowRight")
+  const session = form.getByRole("radio", { name: "16:00" })
+  await expect(session).toBeFocused()
+  await page.keyboard.up("ArrowRight")
+  await expect(session).toBeChecked()
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Space")
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Enter")
+  const node = await input.elementHandle()
+  for (const key of ["contrast", "dark", "contrast", "clarity", "contrast", "dark", "contrast", "clarity"]) {
+    const control = page.locator("#sample-" + key)
+    await control.press("Space")
+    await expect(control).toBeFocused()
+    expect(await node.evaluate(el => el.isConnected)).toBe(true)
+    await expect(input).toHaveValue("Design")
+    await expect(session).toBeChecked()
+    await expect(form.getByRole("checkbox")).not.toBeChecked()
+    await expect(form.locator("output")).toHaveText(/Design .* 16:00 .* Reminder off/)
+    await expect(form).toHaveCSS("color-scheme", (await page.locator("#sample-dark").isChecked()) ? "dark" : "light")
+    await expect(page.locator("#top")).toHaveCSS("color-scheme", "light")
+  }
+  await form.getByRole("button", {name: "Reset example"}).press("Enter")
+  await expect(input).toHaveValue("Typography workshop")
+  await expect(form.getByRole("checkbox")).toBeChecked()
+  await expect(form.getByRole("radio", {name:"10:00"})).toBeChecked()
+  await expect(form.locator("output")).toBeEmpty()
 })
 
 async function audit(page) {
@@ -100,8 +113,8 @@ test("Sepia scopes, keyboard, portal and session continuity", async ({
   await page.keyboard.press("Enter")
   await expect(page.locator("main")).toBeFocused()
   await audit(page)
-  await page.locator("#name").fill("Ada")
-  await page.locator("#updates").press("Space")
+  await page.locator("#sample-name").fill("Ada")
+  await page.locator("#sample-reminder").press("Space")
   const sample = page.locator("#sample [data-contrast]").first()
   const standard = await sample.evaluate((el) =>
     getComputedStyle(el).getPropertyValue("--primary")
@@ -115,7 +128,7 @@ test("Sepia scopes, keyboard, portal and session continuity", async ({
   ).not.toBe(standard)
   await page.locator("#sample-clarity").press("Space")
   for (const form of await page.locator("#sample form").all()) {
-    await expect(form.getByText("Back to top")).toBeVisible()
+    await expect(form.getByText("Reset example")).toBeVisible()
   }
   await expect(page.locator("header")).toHaveAttribute(
     "data-contrast",
@@ -136,13 +149,10 @@ test("Sepia scopes, keyboard, portal and session continuity", async ({
     await expect(dialog).toHaveAttribute("data-" + key, value)
   await page.keyboard.press("Escape")
   await expect(trigger).toBeFocused()
-  await expect(page.locator("#updates")).toBeChecked()
-  await expect(page.locator("#name")).toHaveValue("Ada")
-  await sample.getByText("Preview", { exact: true }).click()
-  await expect(page.locator("#sample output")).toHaveText([
-    "Ada · Updates on",
-    "Ada · Updates on",
-  ])
+  await expect(page.locator("#sample-reminder")).not.toBeChecked()
+  await expect(page.locator("#sample-name")).toHaveValue("Ada")
+  await sample.getByText("Add to schedule", { exact: true }).click()
+  await expect(page.locator("#sample output")).toHaveText(/Ada .* 10:00 .* Reminder off/)
   expect(
     await sample.evaluate((el) =>
       getComputedStyle(el).getPropertyValue("--primary")
@@ -265,11 +275,11 @@ test("Public shell keeps language, global and local state separate at 320px", as
     ).toBe(320)
   }
   await check("sepia", "en")
-  await page.locator("#name").fill("Ada")
+  await page.locator("#sample-name").fill("Ada")
   await chooseLanguage(page, "es")
   await check("sepia", "es")
   await expect(language).toBeFocused()
-  await expect(page.locator("#name")).toHaveValue("Ada")
+  await expect(page.locator("#sample-name")).toHaveValue("Ada")
   await expect(page).toHaveTitle(/Un sistema/)
   await trigger.press("Enter")
   await expect(

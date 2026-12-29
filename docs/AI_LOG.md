@@ -570,3 +570,7 @@ Comprobación de escritorio y móvil en las cuatro rutas, 67 enlaces internos po
 Codex registró el resultado favorable comunicado por el autor para la repetición en producción y actualizó el estado de preparación. La prueba fue manual y la realizó el autor. No se infirieron versiones ni resultados por pulsación.
 
 **Corrección y cierre.** Codex clasificó inicialmente como producción una repetición que el autor aclaró que había ejecutado con `npm run dev`. Tras actualizar `main`, el autor realizó una nueva prueba en producción local y facilitó la transcripción de NVDA. Codex incorporó extractos y corrigió el informe. Esta última ejecución sustenta el cierre del protocolo C.
+
+## H03 · 29 de diciembre de 2026
+
+Codex sustituyó la comparación de contacto por una agenda simulada y actualizó las pruebas de Home. La primera prueba de Radio Group soltaba la flecha antes del cambio de foco y se corrigió siguiendo el patrón del Playground. Revisión en Chrome local, sin pruebas con usuarios. Al no localizar SEPIA_VISUAL_ASSETS_RESEARCH_COMMUNICATION.md se registró la evolución en EDITORIAL_LAYOUT.md, Home · VR.3.

@@ -16,7 +16,7 @@ Candidata privada 0.1.0-beta. El texto y los destinos están preparados para la 
 
 ## Home · 21 de diciembre
 
-El Hero conserva los patrones y los destinos. En #sample el formulario Light combina contraste y claridad locales y respeta el movimiento efectivo. El nombre, la casilla y el resultado permanecen al ajustar la muestra. En Interacción las tres casillas ilustrativas son inertes. #saved admite teclado y puntero. #availability compara el Input histórico de Maia y el vigente con el mismo valor y tema anfitrión.
+El Hero conserva los patrones y los destinos. En #sample la agenda ficticia empieza en Standard Light y combina esquema, contraste y claridad locales. Respeta el movimiento efectivo. El título, la sesión, el aviso y el resultado permanecen al ajustar la muestra. Añadir el evento solo produce una confirmación local. En Interacción las tres casillas ilustrativas son inertes. #saved admite teclado y puntero. #availability compara el Input histórico de Maia y el vigente con el mismo valor y tema anfitrión.
 
 La muestra de Demo toma un extracto del segundo hilo inicial. Sigue esquema y contraste globales. La presentación sigue la sesión hasta elegir Standard o Structured Clarity localmente. Las acciones ilustradas son inertes. Para operar el chat se accede a /demo.
 
